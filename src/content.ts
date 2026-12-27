@@ -1,0 +1,159 @@
+export const PHONE = "(815) 516-3716";
+export const PHONE_LINK = "tel:+18155163716";
+export const EMAIL = "allinonethebestone@gmail.com";
+export const SITE_URL = "https://www.allinonehomepro.com";
+
+export const TOWNS = [
+  "Poplar Grove",
+  "Caledonia",
+  "Rockford",
+  "Roscoe",
+  "Belvidere",
+  "Loves Park",
+  "Machesney Park",
+];
+
+export const JOB_TYPES = [
+  "Trees",
+  "Concrete",
+  "Landscaping",
+  "Lawn care",
+  "Carpentry",
+  "Deck or fence",
+  "Remodeling",
+  "Snow removal",
+  "Something else",
+];
+
+type Photo = { src: string; alt: string };
+
+export const SERVICES: { title: string; text: string; photo?: Photo }[] = [
+  {
+    title: "Trees",
+    text: "Removal, trimming and stumps, from one branch to a whole tree. We also sell firewood.",
+    photo: { src: "/photos/treetop.jpg", alt: "A worker in a lift at the very top of a tall tree" },
+  },
+  {
+    title: "Concrete",
+    text: "Driveways, patios and stamped concrete, plus retaining walls.",
+    photo: { src: "/photos/driveway.jpg", alt: "A new concrete driveway leading to a white garage" },
+  },
+  {
+    title: "Landscaping and lawns",
+    text: "Mowing, spring and fall clean up, ponds and planting beds.",
+    photo: { src: "/photos/lawn.jpg", alt: "A striped, freshly mowed front lawn with large trees" },
+  },
+  {
+    title: "Carpentry, decks and fences",
+    text: "Carpentry of all kinds, new decks, railings, stairs and fences, and refinishing for older ones.",
+    photo: { src: "/photos/deck.jpg", alt: "A raised deck with red-brown boards, white railings and stairs" },
+  },
+  {
+    title: "Home remodeling",
+    text: "Kitchens, ceilings, additions and other inside work.",
+    photo: { src: "/photos/ceiling.jpg", alt: "A kitchen and living room with a wood plank ceiling" },
+  },
+  {
+    title: "Snow removal",
+    text: "Driveways and walkways cleared through the winter.",
+  },
+];
+
+export const WALL_STEPS: (Photo & { caption: string })[] = [
+  {
+    src: "/photos/wall1.jpg",
+    alt: "The old, dark timber wall behind a white house",
+    caption: "Before: the old timber wall",
+  },
+  {
+    src: "/photos/wall4.jpg",
+    alt: "The new timber wall being built along the side of the house, with the ground dug out behind it",
+    caption: "During: building the new wall",
+  },
+  {
+    src: "/photos/wall2.jpg",
+    alt: "The new timber wall in place, with a white drain pipe at its base",
+    caption: "Next: wall up, drain pipe in",
+  },
+];
+
+export const MORE_WORK: (Photo & { caption: string })[] = [
+  {
+    src: "/photos/drain1.jpg",
+    alt: "A driveway edge dug up around a metal drain pipe, with marker flags",
+    caption: "Driveway drain, during",
+  },
+  {
+    src: "/photos/drain2.jpg",
+    alt: "A small block wall and a bed of round stones around the drain beside the driveway",
+    caption: "Driveway drain, finished",
+  },
+  {
+    src: "/photos/steps.jpg",
+    alt: "Stone steps with the bottom step dirty and the upper steps cleaned",
+    caption: "Stone steps, cleaned",
+  },
+  {
+    src: "/photos/stump.jpg",
+    alt: "A very wide tree trunk cut close to the ground",
+    caption: "Big tree, cut at the base",
+  },
+];
+
+export const VIDEOS = [
+  "https://www.facebook.com/share/r/1Dz9Qo3YTY/",
+  "https://www.facebook.com/share/v/1AZiN4xJQL/",
+  "https://www.facebook.com/share/v/1Gw7Ft8k56/",
+];
+
+export const TOP_REVIEW = {
+  quote:
+    "The crew was the best! They went above and beyond removing my massive tree. Clean up was amazing! I would recommend them to EVERYONE, hands down!",
+  name: "Dana Pearson, tree removal",
+};
+
+export const REVIEWS = [
+  {
+    job: "Remodeling",
+    quote:
+      "Had an entire kitchen remodel done, couldn't be happier with the results. He gave me everything I asked for. Great group of guys.",
+    name: "Terra Marie",
+  },
+  {
+    job: "Decks",
+    quote:
+      "This company is very professional, great quality of work and takes pride in every aspect of work that is performed. All the plans and expenses were reviewed in detail.",
+    name: "Linda Brien",
+  },
+  {
+    job: "Concrete",
+    quote: "Tore out and replaced our retaining wall and installed a cement patio. Did an excellent job.",
+    name: "Mike Butler",
+  },
+  {
+    job: "Ceilings",
+    quote:
+      "Frank and his crew did an excellent job installing knotty pine tongue and groove on our ceilings. Very pleased with the craftsmanship and end result, looks beautiful.",
+    name: "Shari Replogle",
+  },
+  {
+    job: "Snow",
+    quote:
+      "They also have handled my snow removal for the past 4 years, and I appreciate waking up for work after it snows all night to see that Frank and his team have already been there.",
+    name: "Abbie Pro",
+  },
+  {
+    job: "Clean up",
+    quote:
+      "Fixed the outdoor lights, removed unsightly tree stumps, cleared a nearly 1/2 acre lot of brush and weeds as well as old fallen trees. Amazing do-it-all team!",
+    name: "Mike Cascio",
+  },
+];
+
+export const HISTORY = [
+  { when: "First", what: "Landscaping" },
+  { when: "Then", what: "Tree work" },
+  { when: "Next", what: "Concrete" },
+  { when: "About 7 years in", what: "Home remodeling" },
+  { when: "Today", what: "We do it all" },
+];
