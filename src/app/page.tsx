@@ -6,6 +6,7 @@ import {
   GOOGLE_LISTING,
   GOOGLE_RATING,
   GOOGLE_REVIEW_COUNT,
+  GRASS_JOB,
   HISTORY,
   PHONE,
   PHONE_LINK,
@@ -111,14 +112,14 @@ export default function Home() {
             </div>
             <div className="steps">
               {WALL_STEPS.map(({ src, alt, caption }) => (
-                <figure className="reveal" key={src}>
+                <figure className="labeled reveal" key={src}>
                   <div className="frame">
                     <Image src={src} alt={alt} fill sizes="(max-width: 700px) 100vw, 400px" />
                   </div>
                   <figcaption>{caption}</figcaption>
                 </figure>
               ))}
-              <figure className="after reveal">
+              <figure className="labeled after reveal">
                 <div className="frame">
                   <Image
                     src="/photos/wall3.jpg"
@@ -155,6 +156,20 @@ export default function Home() {
                     <span>{job}</span>
                     <strong>{title}</strong>
                   </figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="grass-job">
+              <div>
+                <h3>From bare dirt to a full lawn</h3>
+                <p>New grass around a shopping center sign. We take care of business properties too.</p>
+              </div>
+              {GRASS_JOB.map(({ src, alt, caption }) => (
+                <figure className="labeled reveal" key={src}>
+                  <div className="frame">
+                    <Image src={src} alt={alt} fill sizes="(max-width: 700px) 50vw, 382px" />
+                  </div>
+                  <figcaption>{caption}</figcaption>
                 </figure>
               ))}
             </div>

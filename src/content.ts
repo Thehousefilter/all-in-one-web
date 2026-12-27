@@ -127,6 +127,19 @@ export const WALL_STEPS: (Photo & { caption: string })[] = [
   },
 ];
 
+export const GRASS_JOB: (Photo & { caption: string })[] = [
+  {
+    src: "/photos/grass-before.jpg",
+    alt: "Bare dirt around the base of a shopping center sign",
+    caption: "Before",
+  },
+  {
+    src: "/photos/grass-after.jpg",
+    alt: "The same sign surrounded by a full green lawn",
+    caption: "After",
+  },
+];
+
 export const VIDEOS = [
   "https://www.facebook.com/share/r/1Dz9Qo3YTY/",
   "https://www.facebook.com/share/v/1AZiN4xJQL/",
