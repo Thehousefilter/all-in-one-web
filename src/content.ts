@@ -48,8 +48,12 @@ export const SERVICES: { title: string; text: string; photo?: Photo }[] = [
     text: "Mowing, spring and fall clean up, drainage, ponds and planting beds.",
     photo: { src: "/photos/drain2.jpg", alt: "A small block wall and a bed of round stones beside a driveway" },
   },
+  {
+    title: "Home remodeling",
+    text: "Kitchens, ceilings, additions and other inside work.",
+    photo: { src: "/photos/kitchen.jpg", alt: "A white kitchen with a stone-top island, four stools and lights under the cabinets" },
+  },
   { title: "Decks, fences and carpentry", text: "New decks, railings, stairs and fences, and refinishing for older ones." },
-  { title: "Home remodeling", text: "Kitchens, ceilings, additions and other inside work." },
   { title: "Snow removal", text: "Driveways and walkways plowed, cleared and salted through the winter." },
 ];
 

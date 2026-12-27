@@ -377,6 +377,8 @@ a {
 }
 
 .plain {
+  display: grid;
+  align-content: end;
   background: var(--green);
   color: #fff;
 }
