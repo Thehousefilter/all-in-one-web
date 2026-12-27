@@ -149,7 +149,7 @@ export default function Home() {
               <h3>Watch the crew work</h3>
               <div className="buttons">
                 {VIDEOS.map((url, index) => (
-                  <a className="button slate" key={url} href={url} target="_blank" rel="noopener noreferrer">
+                  <a className="button solid" key={url} href={url} target="_blank" rel="noopener noreferrer">
                     <span aria-hidden="true">▶</span> Job video {index + 1}
                   </a>
                 ))}
@@ -243,7 +243,7 @@ export default function Home() {
       </footer>
 
       <div className="phone-bar">
-        <a className="button slate" href={PHONE_LINK}>
+        <a className="button solid" href={PHONE_LINK}>
           Call or text
         </a>
         <a className="button" href="#quote">

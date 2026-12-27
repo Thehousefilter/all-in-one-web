@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
-  --ink: #0f172a;
-  --slate: #1e293b;
-  --muted: #475569;
-  --pale: #f1f5f9;
-  --orange: #ff5200;
+  --ink: #10200f;
+  --green: #173d22;
+  --muted: #46564a;
+  --pale: #e6eee1;
+  --lime: #9bd65a;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -69,16 +69,16 @@ h1 em {
 }
 
 em {
-  color: var(--orange);
+  color: var(--lime);
   font-style: normal;
 }
 
 h2 i {
-  color: #64748b;
+  color: #4f7a58;
 }
 
 .dark h2 i {
-  color: #94a3b8;
+  color: #a9c9a6;
 }
 
 a {
@@ -86,7 +86,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 3px solid #4f9a3d;
   outline-offset: 3px;
 }
 
@@ -97,7 +97,7 @@ a {
 }
 
 .dark {
-  background: var(--slate);
+  background: var(--green);
   color: #fff;
 }
 
@@ -141,8 +141,8 @@ a {
 .button {
   display: inline-block;
   padding: 18px 32px;
-  border: 2px solid var(--orange);
-  background: var(--orange);
+  border: 2px solid var(--lime);
+  background: var(--lime);
   color: var(--ink);
   font: inherit;
   font-size: 16px;
@@ -191,9 +191,9 @@ a {
   color: var(--ink);
 }
 
-.slate {
-  border-color: var(--slate);
-  background: var(--slate);
+.solid {
+  border-color: var(--green);
+  background: var(--green);
   color: #fff;
 }
 
@@ -209,7 +209,7 @@ a {
   z-index: 10;
   top: 0;
   background: rgb(255 255 255 / 0.94);
-  box-shadow: 0 1px 0 rgb(15 23 42 / 0.12);
+  box-shadow: 0 1px 0 rgb(16 32 15 / 0.12);
   backdrop-filter: blur(12px);
 }
 
@@ -241,7 +241,7 @@ a {
 }
 
 .site-header nav a:not(.button):hover {
-  text-decoration: underline 2px var(--orange);
+  text-decoration: underline 2px var(--green);
   text-underline-offset: 6px;
 }
 
@@ -256,7 +256,7 @@ a {
   place-items: center;
   min-height: min(calc(100svh - 92px), 860px);
   overflow: hidden;
-  background: var(--slate);
+  background: var(--green);
   color: #fff;
   text-align: center;
 }
@@ -270,7 +270,7 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgb(15 23 42 / 0.62), rgb(15 23 42 / 0.78));
+  background: linear-gradient(rgb(14 38 21 / 0.55), rgb(14 38 21 / 0.78));
 }
 
 .hero-text {
@@ -325,12 +325,12 @@ a {
 
 .service {
   background: #fff;
-  box-shadow: 0 1px 4px rgb(15 23 42 / 0.16);
+  box-shadow: 0 1px 4px rgb(16 32 15 / 0.16);
   transition: box-shadow 0.5s;
 }
 
 .service:hover {
-  box-shadow: 0 20px 36px rgb(15 23 42 / 0.2);
+  box-shadow: 0 20px 36px rgb(16 32 15 / 0.2);
 }
 
 .service .frame {
@@ -354,12 +354,12 @@ a {
 }
 
 .plain {
-  background: var(--slate);
+  background: var(--green);
   color: #fff;
 }
 
 .plain p {
-  color: #e2e8f0;
+  color: #e4ece1;
 }
 
 /* Before and after */
@@ -398,7 +398,7 @@ a {
 
 .steps .after figcaption {
   padding: 12px 24px;
-  background: var(--orange);
+  background: var(--lime);
   font-size: 20px;
 }
 
@@ -414,7 +414,7 @@ a {
 .tile {
   position: relative;
   overflow: hidden;
-  background: var(--slate);
+  background: var(--green);
 }
 
 .tile.big {
@@ -484,7 +484,7 @@ a {
 
 .about .frame {
   aspect-ratio: 5 / 3;
-  box-shadow: 20px 20px 0 var(--orange);
+  box-shadow: 20px 20px 0 var(--lime);
 }
 
 .about p {
@@ -502,7 +502,7 @@ a {
 
 .history li {
   padding-top: 14px;
-  border-top: 4px solid var(--orange);
+  border-top: 4px solid var(--green);
 }
 
 .history span {
@@ -532,7 +532,7 @@ blockquote {
   padding: 30px;
   break-inside: avoid;
   background: #fff;
-  box-shadow: 0 1px 4px rgb(15 23 42 / 0.14);
+  box-shadow: 0 1px 4px rgb(16 32 15 / 0.14);
 }
 
 blockquote h3 {
@@ -606,10 +606,10 @@ blockquote footer {
 .chips button {
   min-height: 44px;
   padding: 8px 16px;
-  border: 2px solid var(--slate);
+  border: 2px solid var(--green);
   border-radius: 0;
   background: #fff;
-  color: var(--slate);
+  color: var(--green);
   font: inherit;
   font-size: 16px;
   font-weight: 600;
@@ -617,7 +617,7 @@ blockquote footer {
 }
 
 .chips button[aria-pressed="true"] {
-  background: var(--slate);
+  background: var(--green);
   color: #fff;
 }
 
@@ -632,7 +632,7 @@ blockquote footer {
   display: block;
   width: 100%;
   padding: 12px;
-  border: 1px solid #64748b;
+  border: 1px solid #4f7a58;
   border-radius: 0;
   background: #fff;
   color: var(--ink);
@@ -658,7 +658,7 @@ blockquote footer {
   width: 22px;
   height: 22px;
   margin: 0;
-  accent-color: var(--slate);
+  accent-color: var(--green);
 }
 
 .error {
@@ -749,7 +749,7 @@ blockquote footer {
 
   .about .frame {
     margin-right: 12px;
-    box-shadow: 12px 12px 0 var(--orange);
+    box-shadow: 12px 12px 0 var(--lime);
   }
 
   .phone-bar {

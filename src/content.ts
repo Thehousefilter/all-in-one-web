@@ -74,7 +74,7 @@ export const GALLERY: (Photo & { title: string; job: string; size?: "big" | "wid
     title: "Driveway drain",
     job: "Drainage",
     size: "wide",
-    position: "50% 45%",
+    position: "50% 88%",
   },
   {
     src: "/photos/steps.jpg",
