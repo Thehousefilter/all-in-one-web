@@ -3,6 +3,9 @@ import QuoteForm from "@/components/QuoteForm";
 import {
   EMAIL,
   GALLERY,
+  GOOGLE_LISTING,
+  GOOGLE_RATING,
+  GOOGLE_REVIEW_COUNT,
   HISTORY,
   PHONE,
   PHONE_LINK,
@@ -24,6 +27,15 @@ const businessData = {
   image: `${SITE_URL}/photos/wall3.jpg`,
   areaServed: TOWNS.map((town) => `${town}, IL`),
 };
+
+function GoogleRating() {
+  return (
+    <a className="rating" href={GOOGLE_LISTING} target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">★★★★★</span>
+      <strong>{GOOGLE_RATING} stars</strong> {GOOGLE_REVIEW_COUNT} Google reviews
+    </a>
+  );
+}
 
 export default function Home() {
   return (
@@ -64,6 +76,7 @@ export default function Home() {
                 See our work
               </a>
             </div>
+            <GoogleRating />
           </div>
         </section>
 
@@ -208,9 +221,12 @@ export default function Home() {
 
         <section id="reviews" className="pale">
           <div className="wrap">
-            <h2>
-              What customers <i>say</i>
-            </h2>
+            <div className="section-head">
+              <h2>
+                What customers <i>say</i>
+              </h2>
+              <GoogleRating />
+            </div>
             <div className="reviews">
               {REVIEWS.map(({ job, quote, name }) => (
                 <blockquote className="reveal" key={name}>

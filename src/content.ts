@@ -3,6 +3,11 @@ export const PHONE_LINK = "tel:+18155163716";
 export const EMAIL = "allinonethebestone@gmail.com";
 export const SITE_URL = "https://www.allinonehomepro.com";
 
+// From the Google listing on 2026-12-27. Update these when the numbers change.
+export const GOOGLE_RATING = "4.9";
+export const GOOGLE_REVIEW_COUNT = 47;
+export const GOOGLE_LISTING = "https://maps.google.com/?cid=18186691599626099657";
+
 export const TOWNS = [
   "Poplar Grove",
   "Caledonia",
