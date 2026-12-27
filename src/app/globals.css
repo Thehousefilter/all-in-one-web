@@ -387,17 +387,18 @@ a {
   color: #e4ece1;
 }
 
-/* A last service alone on its row fills the row. */
+/* A last service alone on its row fills the row, with a small photo beside the text. */
 .service:last-child:nth-child(3n + 1) {
   grid-column: 1 / -1;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  grid-template-columns: 232px 1fr;
   align-items: center;
 }
 
 .service:last-child:nth-child(3n + 1) .frame {
-  aspect-ratio: 16 / 9;
+  height: 100%;
+  min-height: 200px;
+  aspect-ratio: auto;
 }
 
 /* Before and after */
@@ -457,10 +458,6 @@ a {
 
 .tile.big {
   grid-area: span 2 / span 2;
-}
-
-.tile.wide {
-  grid-column: span 2;
 }
 
 .tile::after {
@@ -790,7 +787,7 @@ blockquote footer {
   }
 
   .service:last-child:nth-child(3n + 1) {
-    grid-auto-flow: row;
+    grid-template-columns: 130px 1fr;
   }
 
   .hero {
@@ -807,8 +804,7 @@ blockquote footer {
     grid-auto-rows: 270px;
   }
 
-  .tile.big,
-  .tile.wide {
+  .tile.big {
     grid-area: auto;
   }
 

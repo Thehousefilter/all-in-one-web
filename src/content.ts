@@ -37,7 +37,7 @@ export const SERVICES: { title: string; text: string; photo?: Photo }[] = [
   {
     title: "Tree service",
     text: "Removal, trimming and stumps, from one branch to a whole tree.",
-    photo: { src: "/photos/lift.jpg", alt: "A yellow lift raising a worker beside a tall tree", position: "50% 90%" },
+    photo: { src: "/photos/oak.jpg", alt: "A green lift in front of a very large oak tree, with a crew member and a trailer of logs on the street" },
   },
   {
     title: "Concrete",
@@ -60,10 +60,14 @@ export const SERVICES: { title: string; text: string; photo?: Photo }[] = [
     photo: { src: "/photos/deck.jpg", alt: "A finished brown deck with white posts and black railings along the back of a house" },
   },
   { title: "Snow removal", text: "Driveways and walkways plowed, cleared and salted through the winter." },
-  { title: "Firewood", text: "Split firewood for sale. Call or text us for the price and delivery." },
+  {
+    title: "Firewood",
+    text: "Split firewood for sale. Call or text us to ask about it.",
+    photo: { src: "/photos/firewood.jpg", alt: "Long rows of split and stacked firewood beside evergreen trees" },
+  },
 ];
 
-export const GALLERY: (Photo & { title: string; job: string; size?: "big" | "wide" })[] = [
+export const GALLERY: (Photo & { title: string; job: string; size?: "big" })[] = [
   {
     src: "/photos/stones.jpg",
     alt: "A stone path by a pool, with the left stones dirty and the right stones cleaned",
@@ -88,7 +92,6 @@ export const GALLERY: (Photo & { title: string; job: string; size?: "big" | "wid
     alt: "A driveway edge dug up around a drain pipe, with marker flags",
     title: "Driveway drain",
     job: "Drainage",
-    size: "wide",
     position: "50% 88%",
   },
   {
@@ -96,6 +99,13 @@ export const GALLERY: (Photo & { title: string; job: string; size?: "big" | "wid
     alt: "Stone steps with the bottom step dirty and the upper steps cleaned",
     title: "Stone steps, before and after",
     job: "Cleaning",
+  },
+  {
+    src: "/photos/lift.jpg",
+    alt: "A yellow lift raising a worker beside a tall tree",
+    title: "Lift work in the back yard",
+    job: "Tree service",
+    position: "50% 92%",
   },
 ];
 
