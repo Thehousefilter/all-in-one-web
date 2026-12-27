@@ -45,7 +45,7 @@ export const SERVICES: { title: string; text: string; photo?: Photo }[] = [
   },
   { title: "Decks, fences and carpentry", text: "New decks, railings, stairs and fences, and refinishing for older ones." },
   { title: "Home remodeling", text: "Kitchens, ceilings, additions and other inside work." },
-  { title: "Snow removal", text: "Driveways and walkways cleared through the winter." },
+  { title: "Snow removal", text: "Driveways and walkways plowed, cleared and salted through the winter." },
 ];
 
 export const GALLERY: (Photo & { title: string; job: string; size?: "big" | "wide" })[] = [
