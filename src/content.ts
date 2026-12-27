@@ -27,6 +27,7 @@ export const JOB_TYPES = [
   "Deck or fence",
   "Remodeling",
   "Snow removal",
+  "Firewood",
   "Something else",
 ];
 
@@ -35,7 +36,7 @@ type Photo = { src: string; alt: string; position?: string };
 export const SERVICES: { title: string; text: string; photo?: Photo }[] = [
   {
     title: "Tree service",
-    text: "Removal, trimming and stumps, from one branch to a whole tree. We also sell firewood.",
+    text: "Removal, trimming and stumps, from one branch to a whole tree.",
     photo: { src: "/photos/lift.jpg", alt: "A yellow lift raising a worker beside a tall tree", position: "50% 90%" },
   },
   {
@@ -59,6 +60,7 @@ export const SERVICES: { title: string; text: string; photo?: Photo }[] = [
     photo: { src: "/photos/deck.jpg", alt: "A finished brown deck with white posts and black railings along the back of a house" },
   },
   { title: "Snow removal", text: "Driveways and walkways plowed, cleared and salted through the winter." },
+  { title: "Firewood", text: "Split firewood for sale. Call or text us for the price and delivery." },
 ];
 
 export const GALLERY: (Photo & { title: string; job: string; size?: "big" | "wide" })[] = [
@@ -162,6 +164,12 @@ export const REVIEWS = [
     quote:
       "Fixed the outdoor lights, removed unsightly tree stumps, cleared a nearly 1/2 acre lot of brush and weeds as well as old fallen trees. Amazing do-it-all team!",
     name: "Mike Cascio",
+  },
+  {
+    job: "Firewood",
+    quote:
+      "Purchased firewood from Frank. The wood that was delivered was perfect! Highly recommend doing business with him! He really stands behind his word.",
+    name: "Living Waterz",
   },
 ];
 

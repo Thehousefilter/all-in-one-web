@@ -387,6 +387,19 @@ a {
   color: #e4ece1;
 }
 
+/* A last service alone on its row fills the row. */
+.service:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+}
+
+.service:last-child:nth-child(3n + 1) .frame {
+  aspect-ratio: 16 / 9;
+}
+
 /* Before and after */
 .steps {
   display: grid;
@@ -774,6 +787,10 @@ blockquote footer {
 
   .site-header nav .button {
     display: none;
+  }
+
+  .service:last-child:nth-child(3n + 1) {
+    grid-auto-flow: row;
   }
 
   .hero {
