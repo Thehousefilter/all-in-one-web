@@ -132,7 +132,7 @@ export default function QuoteForm() {
         </p>
       )}
 
-      <button className="button primary submit" type="submit" disabled={status === "sending"}>
+      <button className="button submit" type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Sending..." : "Send my request"}
       </button>
     </form>

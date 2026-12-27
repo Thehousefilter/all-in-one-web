@@ -25,37 +25,62 @@ export const JOB_TYPES = [
   "Something else",
 ];
 
-type Photo = { src: string; alt: string };
+type Photo = { src: string; alt: string; position?: string };
 
 export const SERVICES: { title: string; text: string; photo?: Photo }[] = [
   {
-    title: "Trees",
+    title: "Tree service",
     text: "Removal, trimming and stumps, from one branch to a whole tree. We also sell firewood.",
-    photo: { src: "/photos/treetop.jpg", alt: "A worker in a lift at the very top of a tall tree" },
+    photo: { src: "/photos/lift.jpg", alt: "A yellow lift raising a worker beside a tall tree", position: "50% 90%" },
   },
   {
     title: "Concrete",
     text: "Driveways, patios and stamped concrete, plus retaining walls.",
-    photo: { src: "/photos/driveway.jpg", alt: "A new concrete driveway leading to a white garage" },
+    photo: { src: "/photos/patio.jpg", alt: "A finished gray stamped concrete patio behind a white house" },
   },
   {
     title: "Landscaping and lawns",
-    text: "Mowing, spring and fall clean up, ponds and planting beds.",
-    photo: { src: "/photos/lawn.jpg", alt: "A striped, freshly mowed front lawn with large trees" },
+    text: "Mowing, spring and fall clean up, drainage, ponds and planting beds.",
+    photo: { src: "/photos/drain2.jpg", alt: "A small block wall and a bed of round stones beside a driveway" },
+  },
+  { title: "Decks, fences and carpentry", text: "New decks, railings, stairs and fences, and refinishing for older ones." },
+  { title: "Home remodeling", text: "Kitchens, ceilings, additions and other inside work." },
+  { title: "Snow removal", text: "Driveways and walkways cleared through the winter." },
+];
+
+export const GALLERY: (Photo & { title: string; job: string; size?: "big" | "wide" })[] = [
+  {
+    src: "/photos/stones.jpg",
+    alt: "A stone path by a pool, with the left stones dirty and the right stones cleaned",
+    title: "Stone path, before and after",
+    job: "Cleaning",
+    size: "big",
   },
   {
-    title: "Carpentry, decks and fences",
-    text: "Carpentry of all kinds, new decks, railings, stairs and fences, and refinishing for older ones.",
-    photo: { src: "/photos/deck.jpg", alt: "A raised deck with red-brown boards, white railings and stairs" },
+    src: "/photos/treetop.jpg",
+    alt: "A worker in a lift at the very top of a tall tree",
+    title: "Up in the treetop",
+    job: "Tree service",
   },
   {
-    title: "Home remodeling",
-    text: "Kitchens, ceilings, additions and other inside work.",
-    photo: { src: "/photos/ceiling.jpg", alt: "A kitchen and living room with a wood plank ceiling" },
+    src: "/photos/stump.jpg",
+    alt: "A very wide tree trunk cut close to the ground",
+    title: "Big tree, cut at the base",
+    job: "Tree service",
   },
   {
-    title: "Snow removal",
-    text: "Driveways and walkways cleared through the winter.",
+    src: "/photos/drain1.jpg",
+    alt: "A driveway edge dug up around a drain pipe, with marker flags",
+    title: "Driveway drain",
+    job: "Drainage",
+    size: "wide",
+    position: "50% 45%",
+  },
+  {
+    src: "/photos/steps.jpg",
+    alt: "Stone steps with the bottom step dirty and the upper steps cleaned",
+    title: "Stone steps, before and after",
+    job: "Cleaning",
   },
 ];
 
@@ -63,40 +88,17 @@ export const WALL_STEPS: (Photo & { caption: string })[] = [
   {
     src: "/photos/wall1.jpg",
     alt: "The old, dark timber wall behind a white house",
-    caption: "Before: the old timber wall",
+    caption: "Before",
   },
   {
     src: "/photos/wall4.jpg",
     alt: "The new timber wall being built along the side of the house, with the ground dug out behind it",
-    caption: "During: building the new wall",
+    caption: "During",
   },
   {
     src: "/photos/wall2.jpg",
     alt: "The new timber wall in place, with a white drain pipe at its base",
-    caption: "Next: wall up, drain pipe in",
-  },
-];
-
-export const MORE_WORK: (Photo & { caption: string })[] = [
-  {
-    src: "/photos/drain1.jpg",
-    alt: "A driveway edge dug up around a metal drain pipe, with marker flags",
-    caption: "Driveway drain, during",
-  },
-  {
-    src: "/photos/drain2.jpg",
-    alt: "A small block wall and a bed of round stones around the drain beside the driveway",
-    caption: "Driveway drain, finished",
-  },
-  {
-    src: "/photos/steps.jpg",
-    alt: "Stone steps with the bottom step dirty and the upper steps cleaned",
-    caption: "Stone steps, cleaned",
-  },
-  {
-    src: "/photos/stump.jpg",
-    alt: "A very wide tree trunk cut close to the ground",
-    caption: "Big tree, cut at the base",
+    caption: "Wall up, drain in",
   },
 ];
 
@@ -106,13 +108,13 @@ export const VIDEOS = [
   "https://www.facebook.com/share/v/1Gw7Ft8k56/",
 ];
 
-export const TOP_REVIEW = {
-  quote:
-    "The crew was the best! They went above and beyond removing my massive tree. Clean up was amazing! I would recommend them to EVERYONE, hands down!",
-  name: "Dana Pearson, tree removal",
-};
-
 export const REVIEWS = [
+  {
+    job: "Tree removal",
+    quote:
+      "The crew was the best! They went above and beyond removing my massive tree. Clean up was amazing! I would recommend them to EVERYONE, hands down!",
+    name: "Dana Pearson",
+  },
   {
     job: "Remodeling",
     quote:
