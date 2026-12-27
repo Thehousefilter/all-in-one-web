@@ -492,6 +492,29 @@ a {
   margin-top: 20px;
 }
 
+.award {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.award img {
+  width: 130px;
+  height: auto;
+}
+
+.award p {
+  margin: 0;
+}
+
+.award strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
 .history {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));

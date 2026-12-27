@@ -180,6 +180,19 @@ export default function Home() {
                 <p>
                   <strong>Where we work:</strong> {TOWNS.join(", ")} and nearby.
                 </p>
+                <div className="award">
+                  <Image
+                    src="/photos/award.jpg"
+                    alt="Glass award that reads All In One Home Improvement, Landscaper, Best of Elgin 2022"
+                    width={300}
+                    height={369}
+                    sizes="130px"
+                  />
+                  <p>
+                    <strong>Best of Elgin 2022</strong>
+                    Landscaper award
+                  </p>
+                </div>
               </div>
             </div>
             <ol className="history">
