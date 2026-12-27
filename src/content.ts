@@ -53,7 +53,11 @@ export const SERVICES: { title: string; text: string; photo?: Photo }[] = [
     text: "Kitchens, ceilings, additions and other inside work.",
     photo: { src: "/photos/kitchen.jpg", alt: "A white kitchen with a stone-top island, four stools and lights under the cabinets" },
   },
-  { title: "Decks, fences and carpentry", text: "New decks, railings, stairs and fences, and refinishing for older ones." },
+  {
+    title: "Decks, fences and carpentry",
+    text: "New decks, railings, stairs and fences, and refinishing for older ones.",
+    photo: { src: "/photos/deck.jpg", alt: "A finished brown deck with white posts and black railings along the back of a house" },
+  },
   { title: "Snow removal", text: "Driveways and walkways plowed, cleared and salted through the winter." },
 ];
 
