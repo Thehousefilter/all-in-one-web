@@ -526,6 +526,11 @@ export const VIDEOS = [
 export const ROLE_EXTRAS: Record<string, { service?: string; photo?: Photo }> = {
   landscaping: { service: "Landscaping and lawns", photo: PHOTOS.stripedLawn },
   snow: { service: "Snow removal", photo: PHOTOS.plowBlade },
+  "lawn-care": { service: "Landscaping and lawns", photo: PHOTOS.mowedLawn },
+  trees: { service: "Tree service", photo: PHOTOS.treetop },
+  concrete: { service: "Concrete", photo: PHOTOS.patio },
+  carpentry: { service: "Decks, fences and carpentry", photo: PHOTOS.deck },
+  remodeling: { service: "Home remodeling", photo: PHOTOS.kitchen },
 };
 
 export const REVIEWS = [
