@@ -14,6 +14,9 @@ export const GOOGLE_LISTING = "https://maps.google.com/?cid=18186691599626099657
 // No link and no logo: the page lists a 2017 start date, and BBB's rules keep the logo for licensed businesses.
 export const BBB_REVIEWS = "5 out of 5 stars from 2 customer reviews on the Better Business Bureau site";
 
+/** Keep this off until the live CRM saves offersConsent. */
+export const SHOW_OFFERS_BOX = process.env.NEXT_PUBLIC_SHOW_OFFERS_BOX === "yes";
+
 /** Each one has its own page: see towns.ts. */
 export const TOWNS = ["Poplar Grove", "Caledonia", "Rockford", "Roscoe", "Belvidere", "Loves Park", "Machesney Park"];
 
@@ -580,6 +583,11 @@ export const REVIEWS = [
     quote:
       "Purchased firewood from Frank. The wood that was delivered was perfect! Highly recommend doing business with him! He really stands behind his word.",
     name: "Living Waterz",
+  },
+  {
+    job: "Gutters and house washing",
+    quote: "Great service and price to clean gutters and wash house.",
+    name: "Mary H, on the Better Business Bureau site",
   },
 ];
 

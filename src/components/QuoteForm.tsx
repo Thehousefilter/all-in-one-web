@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { JOB_TYPES, PHONE, PHONE_LINK, SNOW_NEEDS } from "@/content";
+import { JOB_TYPES, PHONE, PHONE_LINK, SHOW_OFFERS_BOX, SNOW_NEEDS } from "@/content";
 
 // The CRM saves the request and emails the office. It answers success only after saving.
 const LEADS_URL = process.env.NEXT_PUBLIC_LEADS_URL ?? "https://crm.allinonehomepro.com/api/leads";
@@ -151,12 +151,14 @@ export default function QuoteForm({ snow = false }: { snow?: boolean }) {
       </label>
 
       {/* The CRM saves this wording with the yes, so change it in both places. */}
-      <label className="consent" htmlFor="q-offers">
-        <input id="q-offers" name="offersConsent" type="checkbox" />
-        <span>
-          Email me seasonal offers, like fall cleanup and spring discounts. I can unsubscribe at any time.
-        </span>
-      </label>
+      {SHOW_OFFERS_BOX && (
+        <label className="consent" htmlFor="q-offers">
+          <input id="q-offers" name="offersConsent" type="checkbox" />
+          <span>
+            Email me seasonal offers, like fall cleanup and spring discounts. I can unsubscribe at any time.
+          </span>
+        </label>
+      )}
 
       {error && (
         <p className="error" role="alert">
