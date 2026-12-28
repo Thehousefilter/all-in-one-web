@@ -751,14 +751,14 @@ html:has(dialog[open]) {
 
 .roles {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
   gap: 32px;
   margin-top: 56px;
 }
 
 .role {
   display: grid;
-  grid-template-rows: auto 1fr;
+  align-content: start;
   background: #0f2a17;
 }
 
@@ -768,13 +768,13 @@ html:has(dialog[open]) {
 
 .role > div:last-child {
   display: grid;
-  grid-template-rows: auto;
-  align-content: start;
   gap: 14px;
   padding: 30px;
 }
 
 .role p {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
   color: #e4ece1;
 }
 
@@ -1113,10 +1113,6 @@ blockquote footer {
   .about .frame {
     margin-right: 12px;
     box-shadow: 12px 12px 0 var(--lime);
-  }
-
-  .roles {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Clips go side by side and swipe, so tall videos do not take over the page. */

@@ -10,7 +10,6 @@ import {
   GOOGLE_LISTING,
   GOOGLE_RATING,
   GOOGLE_REVIEW_COUNT,
-  HIRING,
   HISTORY,
   PHONE,
   PHONE_LINK,
@@ -22,6 +21,10 @@ import {
   VIDEOS,
   WALL_STEPS,
 } from "@/content";
+import { getOpenRoles } from "@/hiring";
+
+// Look again for open roles every minute.
+export const revalidate = 60;
 
 const businessData = {
   "@context": "https://schema.org",
@@ -63,7 +66,9 @@ function SilentVideo({ src, poster, title }: { src: string; poster: string; titl
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const roles = await getOpenRoles();
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessData) }} />
@@ -76,7 +81,7 @@ export default function Home() {
             <a href="#services">Services</a>
             <a href="#about">About</a>
             <a href="#reviews">Reviews</a>
-            {HIRING.length > 0 && <a href="#jobs">Jobs</a>}
+            {roles.length > 0 && <a href="#jobs">Jobs</a>}
             <a className="button" href="#quote">
               Get a quote
             </a>
@@ -118,7 +123,7 @@ export default function Home() {
                       <Image src={card.src} alt={card.alt} fill sizes="(max-width: 700px) 100vw, 400px" />
                     </div>
                   )}
-                  {HIRING.some((role) => role.service === title) && (
+                  {roles.some((role) => role.service === title) && (
                     <a className="hiring-tag" href="#jobs">
                       We&rsquo;re hiring
                     </a>
@@ -342,7 +347,7 @@ export default function Home() {
           </div>
         </section>
 
-        {HIRING.length > 0 && (
+        {roles.length > 0 && (
           <section id="jobs" className="dark">
             <div className="wrap">
               <div className="section-head">
@@ -352,16 +357,16 @@ export default function Home() {
                 <p>Call or text us at {PHONE} with your name and what you have done before.</p>
               </div>
               <div className="roles">
-                {HIRING.map(({ title, text, photo }) => (
-                  <article className="role reveal" key={title}>
-                    <div className="frame">
-                      <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 100vw, 600px" />
-                    </div>
+                {roles.map(({ id, title, text, photo }) => (
+                  <article className="role reveal" key={id}>
+                    {photo && (
+                      <div className="frame">
+                        <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 100vw, 600px" />
+                      </div>
+                    )}
                     <div>
                       <h3>{title}</h3>
-                      {text.map((line) => (
-                        <p key={line}>{line}</p>
-                      ))}
+                      <p>{text}</p>
                       <div className="buttons">
                         <a className="button" href={TEXT_LINK}>
                           Text us to apply

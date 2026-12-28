@@ -522,24 +522,11 @@ export const VIDEOS = [
   { title: "Bark blower, video 2", url: "https://www.facebook.com/share/v/1Gw7Ft8k56/" },
 ];
 
-/** Crews with a job open now. Take a role out of the list to stop showing it; with none, the whole section goes. */
-export const HIRING: { service: string; title: string; text: string[]; photo: Photo }[] = [
-  {
-    service: "Landscaping and lawns",
-    title: "Landscapers",
-    text: ["We are looking for landscapers to join our crew. Call or text us to apply."],
-    photo: PHOTOS.stripedLawn,
-  },
-  {
-    service: "Snow removal",
-    title: "Winter snow crew",
-    text: [
-      "Snow shovelers: reliable, with your own transportation, and ready for hard work in extreme winter conditions.",
-      "Plow drivers: experience required, and you must have your own truck and plow.",
-    ],
-    photo: PHOTOS.plowBlade,
-  },
-];
+/** What the site adds to a role from the CRM: a photo, and the service card that gets a "We're hiring" tag. */
+export const ROLE_EXTRAS: Record<string, { service?: string; photo?: Photo }> = {
+  landscaping: { service: "Landscaping and lawns", photo: PHOTOS.stripedLawn },
+  snow: { service: "Snow removal", photo: PHOTOS.plowBlade },
+};
 
 export const REVIEWS = [
   {
