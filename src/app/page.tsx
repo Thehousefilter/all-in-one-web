@@ -302,7 +302,7 @@ export default async function Home() {
                 <p>
                   <strong>Where we work:</strong> {TOWNS.join(", ")} and nearby. For bigger jobs and
                   business properties, we also go to {BIG_JOB_TOWN}, where we have looked after the
-                  grounds at Grainger for 4 years.
+                  grounds of a commercial property for 4 years.
                 </p>
                 <div className="award">
                   <Image

@@ -170,7 +170,7 @@ const PHOTOS = {
     alt: "A large lawn mowed in neat stripes under tall trees",
   },
   storeLawn: {
-    src: "/photos/lowes-lawn.jpg",
+    src: "/photos/store-lawn.jpg",
     alt: "A freshly mowed lawn around a Lowe's sign",
   },
   bathBefore: {
@@ -494,7 +494,7 @@ export const GALLERY: (Photo & { title: string; job: string; size?: "big" })[] =
     position: "50% 92%",
   },
   { ...PHOTOS.stripedLawn, title: "Fresh cut", job: "Lawn care" },
-  { ...PHOTOS.leafTrailer, title: "Fall clean up at Grainger", job: "Janesville, Wisconsin", position: "50% 60%" },
+  { ...PHOTOS.leafTrailer, title: "Fall clean up at a commercial property", job: "Janesville, Wisconsin", position: "50% 60%" },
   { ...PHOTOS.shower, title: "Walk-in shower", job: "Remodeling" },
 ];
 
