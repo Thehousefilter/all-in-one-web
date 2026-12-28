@@ -100,62 +100,144 @@ const PHOTOS = {
     alt: "Fresh concrete for a patio behind a brick house, with the wooden forms still on",
   },
   brickPatio: { src: "/photos/brick-patio.jpg", alt: "The finished concrete patio behind the brick house" },
+  brickPatioBefore: {
+    src: "/photos/brick-patio-before.jpg",
+    alt: "A small, cracked concrete slab behind a brick house",
+  },
+  brickPatioForms: {
+    src: "/photos/brick-patio-forms.jpg",
+    alt: "Wooden forms and wire mesh set up for a bigger patio behind the brick house",
+  },
+  kitchenGoingIn: {
+    src: "/photos/kitchen-going-in.jpg",
+    alt: "A new kitchen going in, with white cabinets up and the island waiting for its counter",
+  },
+  remodelKitchenBefore: {
+    src: "/photos/remodel-kitchen-before.jpg",
+    alt: "A dark old kitchen with worn floors at the start of a remodel",
+  },
+  remodelKitchenDuring: {
+    src: "/photos/remodel-kitchen-during.jpg",
+    alt: "The kitchen stripped out, with part of the floor open to the joists",
+  },
+  remodelKitchenAfter: {
+    src: "/photos/remodel-kitchen-after.jpg",
+    alt: "The finished kitchen with white cabinets, a stone counter, three stools and a new wood floor",
+  },
+  basementBefore: {
+    src: "/photos/basement-before.jpg",
+    alt: "An unfinished basement with bare framing and a concrete floor",
+  },
+  basementAfter: {
+    src: "/photos/basement-after.jpg",
+    alt: "The finished basement with carpet, a bar, a pool table and a leather couch",
+  },
+  shower: {
+    src: "/photos/shower.jpg",
+    alt: "A walk-in shower with glass doors, marble-look walls and two rain shower heads",
+  },
+  bathroom: {
+    src: "/photos/bathroom.jpg",
+    alt: "A finished bathroom with a white shower, marble-look floor tile and a white vanity",
+  },
+  livingRoom: {
+    src: "/photos/living-room.jpg",
+    alt: "A finished living room with a dark stone fireplace and a new wood floor",
+  },
+  mowedLawn: {
+    src: "/photos/mowed-lawn.jpg",
+    alt: "A large, freshly mowed lawn with neat stripes and a row of evergreens behind it",
+  },
+  leafTrailer: {
+    src: "/photos/leaf-trailer.jpg",
+    alt: "An All In One trailer piled high with leaves in a business parking lot",
+  },
+  gutter: {
+    src: "/photos/gutter.jpg",
+    alt: "A cleared gutter and open downspout, seen from the roof",
+  },
   firewood: { src: "/photos/firewood.jpg", alt: "Long rows of split and stacked firewood beside evergreen trees" },
 } satisfies Record<string, Photo>;
 
-type BeforeAfter = {
-  title: string;
-  text: string;
-  before: Photo;
-  /** Used instead of "Before" when the first photo was taken partway through. */
-  beforeLabel?: string;
-  after: Photo;
+/** One job from start to finish. The first step is the "before" and the last one is the "after". */
+type Job = { title: string; text: string; steps: { label: string; photo: Photo }[] };
+
+const PATIO_JOB: Job = {
+  title: "From cracked slab to new patio",
+  text: "The old slab came out and a bigger patio went in.",
+  steps: [
+    { label: "Before", photo: PHOTOS.brickPatioBefore },
+    { label: "Forms and wire mesh", photo: PHOTOS.brickPatioForms },
+    { label: "Fresh pour", photo: PHOTOS.brickPatioPour },
+    { label: "After", photo: PHOTOS.brickPatio },
+  ],
 };
 
-const GARAGE_JOB: BeforeAfter = {
+const KITCHEN_JOB: Job = {
+  title: "A new kitchen",
+  text: "Part of a whole house remodel. We went down to the joists where we had to.",
+  steps: [
+    { label: "Before", photo: PHOTOS.remodelKitchenBefore },
+    { label: "During", photo: PHOTOS.remodelKitchenDuring },
+    { label: "After", photo: PHOTOS.remodelKitchenAfter },
+  ],
+};
+
+const BASEMENT_JOB: Job = {
+  title: "From bare basement to game room",
+  text: "Part of the same house remodel you can watch below.",
+  steps: [
+    { label: "Before", photo: PHOTOS.basementBefore },
+    { label: "After", photo: PHOTOS.basementAfter },
+  ],
+};
+
+const GARAGE_JOB: Job = {
   title: "From peeling paint to new siding",
   text: "New siding, soffit and fascia on a tired garage.",
-  before: PHOTOS.garageBefore,
-  after: PHOTOS.garageAfter,
+  steps: [
+    { label: "Before", photo: PHOTOS.garageBefore },
+    { label: "After", photo: PHOTOS.garageAfter },
+  ],
 };
 
-const FASCIA_JOB: BeforeAfter = {
+const FASCIA_JOB: Job = {
   title: "Rotted boards replaced",
   text: "The same garage, up at the roof edge.",
-  before: PHOTOS.fasciaBefore,
-  after: PHOTOS.fasciaAfter,
+  steps: [
+    { label: "Before", photo: PHOTOS.fasciaBefore },
+    { label: "After", photo: PHOTOS.fasciaAfter },
+  ],
 };
 
-const DOOR_JOB: BeforeAfter = {
+const DOOR_JOB: Job = {
   title: "A front door you can see again",
   text: "Branches had grown across the door, so we cut them back.",
-  before: PHOTOS.doorBefore,
-  after: PHOTOS.doorAfter,
+  steps: [
+    { label: "Before", photo: PHOTOS.doorBefore },
+    { label: "After", photo: PHOTOS.doorAfter },
+  ],
 };
 
-const BRICK_PATIO_JOB: BeforeAfter = {
-  title: "A new patio behind a brick house",
-  text: "From the fresh pour to the finished patio.",
-  before: PHOTOS.brickPatioPour,
-  beforeLabel: "During",
-  after: PHOTOS.brickPatio,
-};
-
-const CULVERT_JOB: BeforeAfter = {
+const CULVERT_JOB: Job = {
   title: "From bare pipe to finished culvert",
   text: "The black pipe is gone. The culvert now has a block retaining wall and river rock around it.",
-  before: PHOTOS.drain,
-  after: PHOTOS.rockBed,
+  steps: [
+    { label: "Before", photo: PHOTOS.drain },
+    { label: "After", photo: PHOTOS.rockBed },
+  ],
 };
 
-const LAWN_JOB: BeforeAfter = {
+const LAWN_JOB: Job = {
   title: "From bare dirt to a full lawn",
   text: "New grass around a shopping center sign. We take care of business properties too.",
-  before: PHOTOS.bareDirt,
-  after: PHOTOS.newLawn,
+  steps: [
+    { label: "Before", photo: PHOTOS.bareDirt },
+    { label: "After", photo: PHOTOS.newLawn },
+  ],
 };
 
-export const BEFORE_AFTER_JOBS = [GARAGE_JOB, DOOR_JOB, LAWN_JOB, CULVERT_JOB];
+export const BEFORE_AFTER_JOBS = [PATIO_JOB, BASEMENT_JOB, GARAGE_JOB, DOOR_JOB, LAWN_JOB, CULVERT_JOB];
 
 type Service = {
   title: string;
@@ -165,7 +247,7 @@ type Service = {
   details: string[];
   /** The photo on the card. Without one the card is plain green. */
   card?: Photo;
-  jobs?: BeforeAfter[];
+  jobs?: Job[];
   photos: Photo[];
 };
 
@@ -189,29 +271,30 @@ export const SERVICES: Service[] = [
       "If the ground needs holding back first, we build the retaining wall and put in the drainage too.",
     ],
     card: PHOTOS.patio,
-    jobs: [BRICK_PATIO_JOB],
+    jobs: [PATIO_JOB],
     photos: [PHOTOS.patio, PHOTOS.wallPatio, PHOTOS.wallBuild],
   },
   {
     title: "Landscaping and lawns",
     text: "Mowing, spring and fall clean up, mulch, drainage, ponds and planting beds.",
     details: [
-      "This is where All In One started. We mow, clean up in spring and fall, plant beds, put in new lawns, fix drainage and clean stone.",
+      "This is where All In One started. We mow, clean up in spring and fall, clear gutters, plant beds, put in new lawns, fix drainage and clean stone.",
       "We also run a BB 302 bark blower, a machine that blows mulch into place, even up very steep hills.",
     ],
     card: PHOTOS.rockBed,
     jobs: [CULVERT_JOB, LAWN_JOB],
-    photos: [PHOTOS.stones, PHOTOS.steps],
+    photos: [PHOTOS.mowedLawn, PHOTOS.leafTrailer, PHOTOS.stones, PHOTOS.steps, PHOTOS.gutter],
   },
   {
     title: "Home remodeling",
-    text: "Kitchens, ceilings, additions and other inside work.",
+    text: "Kitchens, bathrooms, basements, ceilings, additions and more.",
     details: [
-      "We do full kitchen remodels, ceilings, additions and other work inside the house.",
+      "We do kitchens, bathrooms, finished basements, floors, ceilings and additions, one room or the whole house.",
       "Tell us what you want changed, and we will come and look at it with you.",
     ],
     card: PHOTOS.kitchen,
-    photos: [PHOTOS.kitchen],
+    jobs: [KITCHEN_JOB, BASEMENT_JOB],
+    photos: [PHOTOS.shower, PHOTOS.bathroom, PHOTOS.livingRoom, PHOTOS.kitchen, PHOTOS.kitchenGoingIn],
   },
   {
     title: "Siding, soffit and fascia",
@@ -285,6 +368,9 @@ export const GALLERY: (Photo & { title: string; job: string; size?: "big" })[] =
     job: "Tree service",
     position: "50% 92%",
   },
+  { ...PHOTOS.mowedLawn, title: "Fresh cut", job: "Lawn care", position: "50% 70%" },
+  { ...PHOTOS.leafTrailer, title: "A full load of leaves", job: "Fall clean up", position: "50% 60%" },
+  { ...PHOTOS.shower, title: "Walk-in shower", job: "Remodeling" },
 ];
 
 export const WALL_STEPS: (Photo & { caption: string })[] = [

@@ -513,20 +513,20 @@ html:has(dialog[open]) {
   cursor: pointer;
 }
 
-.popup-pair {
+.popup-steps {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   margin-top: 10px;
 }
 
-.popup-pair img {
+.popup-steps img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.popup-pair figcaption {
+.popup-steps figcaption {
   padding: 6px 0;
   font-weight: 800;
 }
@@ -695,16 +695,27 @@ html:has(dialog[open]) {
   margin-top: 16px;
 }
 
-.videos p {
-  margin-top: 10px;
+.videos {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) 1fr;
+  align-items: center;
+  gap: 32px 64px;
+  margin-top: 72px;
 }
 
-.videos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px 40px;
+.videos video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: var(--green);
+  object-fit: cover;
+}
+
+.videos p {
+  margin: 10px 0 20px;
+}
+
+.videos p + h3 {
   margin-top: 44px;
 }
 
@@ -1021,6 +1032,10 @@ blockquote footer {
   .about .frame {
     margin-right: 12px;
     box-shadow: 12px 12px 0 var(--lime);
+  }
+
+  .videos {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .phone-bar {

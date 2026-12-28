@@ -122,13 +122,13 @@ export default function Home() {
                           Call or text {PHONE}
                         </a>
                       </div>
-                      {jobs.map(({ title: job, before, beforeLabel = "Before", after }) => (
-                        <div className="popup-pair" key={job}>
-                          {[before, after].map(({ src, alt }, index) => (
-                            <figure key={src}>
+                      {jobs.map(({ title: job, steps }) => (
+                        <div className="popup-steps" key={job}>
+                          {steps.map(({ label, photo }) => (
+                            <figure key={label}>
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={src} alt={alt} loading="lazy" />
-                              <figcaption>{index === 0 ? beforeLabel : "After"}</figcaption>
+                              <img src={photo.src} alt={photo.alt} loading="lazy" />
+                              <figcaption>{label}</figcaption>
                             </figure>
                           ))}
                         </div>
@@ -208,13 +208,10 @@ export default function Home() {
               ))}
             </div>
             <div className="jobs">
-              {BEFORE_AFTER_JOBS.map(({ title, text, before, beforeLabel = "Before", after }) => (
+              {BEFORE_AFTER_JOBS.map(({ title, text, steps }) => (
                 <article className="job reveal" key={title}>
-                  {[
-                    { photo: before, caption: beforeLabel },
-                    { photo: after, caption: "After" },
-                  ].map(({ photo, caption }) => (
-                    <figure className="labeled" key={caption}>
+                  {[steps[0], steps[steps.length - 1]].map(({ label, photo }) => (
+                    <figure className="labeled" key={label}>
                       <div className="frame">
                         <Image
                           src={photo.src}
@@ -224,8 +221,8 @@ export default function Home() {
                           sizes="(max-width: 900px) 50vw, 300px"
                         />
                       </div>
-                      <figcaption>{caption}</figcaption>
-                      <FullSize src={photo.src} alt={photo.alt} title={`${title}: ${caption.toLowerCase()}`} />
+                      <figcaption>{label}</figcaption>
+                      <FullSize src={photo.src} alt={photo.alt} title={`${title}: ${label.toLowerCase()}`} />
                     </figure>
                   ))}
                   <div>
@@ -236,16 +233,21 @@ export default function Home() {
               ))}
             </div>
             <div className="videos">
+              <video controls muted playsInline preload="none" poster="/photos/remodel-kitchen-after.jpg" aria-label="House remodel, before and after, no sound">
+                <source src="/videos/house-remodel.mp4" type="video/mp4" />
+              </video>
               <div>
-                <h3>Watch the crew work</h3>
+                <h3>Watch a whole house remodel</h3>
+                <p>Kitchen, living room, bathrooms and basement, before and after, in 45 seconds.</p>
+                <h3>More from the crew</h3>
                 <p>Our BB 302 bark blower puts down mulch, even up very steep hills.</p>
-              </div>
-              <div className="buttons">
-                {VIDEOS.map(({ title, url }) => (
-                  <a className="button solid" key={url} href={url} target="_blank" rel="noopener noreferrer">
-                    <span aria-hidden="true">▶</span> {title}
-                  </a>
-                ))}
+                <div className="buttons">
+                  {VIDEOS.map(({ title, url }) => (
+                    <a className="button solid" key={url} href={url} target="_blank" rel="noopener noreferrer">
+                      <span aria-hidden="true">▶</span> {title}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
