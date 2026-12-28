@@ -1,6 +1,7 @@
 name: Deploy website (staged)
 
-# Builds a private copy of the website on Vercel from the main branch. The live
+# Builds a private copy of the website on Vercel from the main branch, or from the
+# branch of the new site so it can be checked before it is merged. The live
 # address keeps showing the current site: --skip-domain leaves it alone. Look at
 # the copy, then run "Promote website to production" to go live.
 #
@@ -9,7 +10,7 @@ name: Deploy website (staged)
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/project-thread-ok5k8r]
   workflow_dispatch:
 
 permissions:
@@ -21,7 +22,6 @@ concurrency:
 
 jobs:
   staged-deploy:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
