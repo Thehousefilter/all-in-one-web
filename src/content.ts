@@ -457,7 +457,7 @@ export const GALLERY: (Photo & { title: string; job: string; size?: "big" })[] =
     position: "50% 92%",
   },
   { ...PHOTOS.stripedLawn, title: "Fresh cut", job: "Lawn care" },
-  { ...PHOTOS.leafTrailer, title: "A full load of leaves", job: "Fall clean up", position: "50% 60%" },
+  { ...PHOTOS.leafTrailer, title: "Fall clean up at Grainger", job: "Janesville, Wisconsin", position: "50% 60%" },
   { ...PHOTOS.shower, title: "Walk-in shower", job: "Remodeling" },
 ];
 

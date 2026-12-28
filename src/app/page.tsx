@@ -274,7 +274,8 @@ export default function Home() {
                 <p className="slogan">Why call 10 different people when you can call one? All In One.</p>
                 <p>
                   <strong>Where we work:</strong> {TOWNS.join(", ")} and nearby. For bigger jobs and
-                  business properties, we also go to {BIG_JOB_TOWN}.
+                  business properties, we also go to {BIG_JOB_TOWN}, where we have looked after the
+                  grounds at Grainger for 4 years.
                 </p>
                 <div className="award">
                   <Image
