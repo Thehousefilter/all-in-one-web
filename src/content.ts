@@ -649,6 +649,18 @@ export const QUESTIONS = [
   },
 ];
 
+export const SHOW_PHOTOS: Photo[] = [
+  {
+    src: "/photos/home-show.jpg",
+    alt: "The All In One tent at an indoor home show, with a board of job photos in front",
+  },
+  {
+    src: "/photos/home-show-booth.jpg",
+    alt: "Inside the tent, with banners for landscaping, concrete and remodeling and a boxed fire pit to win",
+  },
+  { src: "/photos/home-show-table.jpg", alt: "All In One can coolers and business cards on the table" },
+];
+
 export const HISTORY = [
   { when: "First", what: "Landscaping" },
   { when: "Then", what: "Tree work" },

@@ -16,6 +16,7 @@ import {
   QUESTIONS,
   REVIEWS,
   SERVICES,
+  SHOW_PHOTOS,
   SITE_URL,
   TEXT_LINK,
   TOWNS,
@@ -306,13 +307,12 @@ export default async function Home() {
               </div>
             </div>
             <div className="home-show">
-              <div className="frame reveal">
-                <Image
-                  src="/photos/home-show.jpg"
-                  alt="The All In One tent at an indoor home show, with a board of job photos in front"
-                  fill
-                  sizes="(max-width: 900px) 100vw, 500px"
-                />
+              <div className="show-photos">
+                {SHOW_PHOTOS.map(({ src, alt }) => (
+                  <div className="frame reveal" key={src}>
+                    <Image src={src} alt={alt} fill sizes="(max-width: 900px) 100vw, 500px" />
+                  </div>
+                ))}
               </div>
               <div>
                 <h3>Out meeting people in 2026</h3>
