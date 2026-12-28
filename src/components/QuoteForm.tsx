@@ -32,6 +32,10 @@ export default function QuoteForm({ snow = false }: { snow?: boolean }) {
     if (text("phone").replace(/\D/g, "").length < 10) {
       return setError("Please check your phone number. It needs an area code and 7 digits.");
     }
+    const offersConsent = data.get("offersConsent") === "on";
+    if (offersConsent && !/^\S+@\S+\.\S+$/.test(text("email"))) {
+      return setError("Please add your email address so we can send you offers, or uncheck the offers box.");
+    }
     if (jobs.length === 0 && !description) {
       return setError(`Please pick what you need, or tell us about the ${snow ? "property" : "job"}.`);
     }
@@ -55,6 +59,7 @@ export default function QuoteForm({ snow = false }: { snow?: boolean }) {
                 .join("\n")
             : description,
           smsConsent: data.get("smsConsent") === "on",
+          offersConsent,
           hp_x7: text("hp_x7"),
         }),
         signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -142,6 +147,14 @@ export default function QuoteForm({ snow = false }: { snow?: boolean }) {
         <span>
           It&apos;s OK to text me about this request, estimates and invoices. Message and data rates may apply. Reply
           STOP to end texts.
+        </span>
+      </label>
+
+      {/* The CRM saves this wording with the yes, so change it in both places. */}
+      <label className="consent" htmlFor="q-offers">
+        <input id="q-offers" name="offersConsent" type="checkbox" />
+        <span>
+          Email me seasonal offers, like fall cleanup and spring discounts. I can unsubscribe at any time.
         </span>
       </label>
 
