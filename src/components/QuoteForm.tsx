@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { JOB_TYPES, PHONE, PHONE_LINK, SNOW_NEEDS } from "@/content";
+import { JOB_TYPES, PHONE, PHONE_LINK } from "@/content";
 
 // The CRM saves the request and emails the office. It answers success only after saving.
 const LEADS_URL = process.env.NEXT_PUBLIC_LEADS_URL ?? "https://crm.allinonehomepro.com/api/leads";
@@ -9,9 +9,7 @@ const TIMEOUT_MS = 20_000;
 
 type Status = "idle" | "sending" | "sent";
 
-/** With `snow`, the form asks for a snow contract instead of a one-time job. */
-export default function QuoteForm({ snow = false }: { snow?: boolean }) {
-  const [property, setProperty] = useState("Home");
+export default function QuoteForm() {
   const [jobs, setJobs] = useState<string[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -33,7 +31,7 @@ export default function QuoteForm({ snow = false }: { snow?: boolean }) {
       return setError("Please check your phone number. It needs an area code and 7 digits.");
     }
     if (jobs.length === 0 && !description) {
-      return setError(`Please pick what you need, or tell us about the ${snow ? "property" : "job"}.`);
+      return setError("Please pick what you need, or tell us about the job.");
     }
 
     setError("");
@@ -48,12 +46,8 @@ export default function QuoteForm({ snow = false }: { snow?: boolean }) {
           phone: text("phone"),
           email: text("email"),
           address: text("address"),
-          services: snow ? ["Snow removal"] : jobs,
-          description: snow
-            ? [`Snow contract request. Property: ${property}. Needs: ${jobs.join(", ") || "not picked"}.`, description]
-                .filter(Boolean)
-                .join("\n")
-            : description,
+          services: jobs,
+          description,
           smsConsent: data.get("smsConsent") === "on",
           hp_x7: text("hp_x7"),
         }),
@@ -74,7 +68,7 @@ export default function QuoteForm({ snow = false }: { snow?: boolean }) {
       <div className="sent" role="status">
         <h3>Thanks. We got your request.</h3>
         <p>
-          We will call you to set up a time to look at {snow ? "the property" : "the job"}. If you need us sooner, call{" "}
+          We will call you to set up a time to look at the job. If you need us sooner, call{" "}
           <a href={PHONE_LINK}>{PHONE}</a>.
         </p>
       </div>
@@ -83,23 +77,10 @@ export default function QuoteForm({ snow = false }: { snow?: boolean }) {
 
   return (
     <form className="quote-form" onSubmit={handleSubmit} noValidate>
-      {snow && (
-        <fieldset>
-          <legend>What kind of property is it?</legend>
-          <div className="chips">
-            {["Home", "Business"].map((kind) => (
-              <button key={kind} type="button" aria-pressed={property === kind} onClick={() => setProperty(kind)}>
-                {kind}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-      )}
-
       <fieldset>
         <legend>What do you need?</legend>
         <div className="chips">
-          {(snow ? SNOW_NEEDS : JOB_TYPES).map((job) => (
+          {JOB_TYPES.map((job) => (
             <button key={job} type="button" aria-pressed={jobs.includes(job)} onClick={() => toggleJob(job)}>
               {job}
             </button>
@@ -121,13 +102,13 @@ export default function QuoteForm({ snow = false }: { snow?: boolean }) {
           <input id="q-email" name="email" type="email" autoComplete="email" />
         </div>
         <div>
-          <label htmlFor="q-address">{snow ? "Address of the property" : "Address or town"}</label>
+          <label htmlFor="q-address">Address or town</label>
           <input id="q-address" name="address" type="text" autoComplete="street-address" />
         </div>
       </div>
 
       <div>
-        <label htmlFor="q-description">{snow ? "Anything we should know? (optional)" : "What's the job?"}</label>
+        <label htmlFor="q-description">What&apos;s the job?</label>
         <textarea id="q-description" name="description" rows={4} />
       </div>
 

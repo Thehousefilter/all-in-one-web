@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import FacebookLink from "@/components/FacebookLink";
 import Popup from "@/components/Popup";
 import QuoteForm from "@/components/QuoteForm";
 import {
@@ -8,10 +8,12 @@ import {
   CLIPS_ON_PAGE,
   EMAIL,
   GALLERY,
+  GOOGLE_LISTING,
+  GOOGLE_RATING,
+  GOOGLE_REVIEW_COUNT,
   HISTORY,
   PHONE,
   PHONE_LINK,
-  QUESTIONS,
   REVIEWS,
   SERVICES,
   SITE_URL,
@@ -20,9 +22,7 @@ import {
   VIDEOS,
   WALL_STEPS,
 } from "@/content";
-import { GoogleRating, SilentVideo, SiteFooter, SiteHeader } from "@/components/Site";
 import { getOpenRoles } from "@/hiring";
-import { TOWN_PAGES } from "@/towns";
 
 // Look again for open roles every minute.
 export const revalidate = 60;
@@ -38,6 +38,15 @@ const businessData = {
   areaServed: [...TOWNS.map((town) => `${town}, IL`), BIG_JOB_TOWN],
 };
 
+function GoogleRating() {
+  return (
+    <a className="rating" href={GOOGLE_LISTING} target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">★★★★★</span>
+      <strong>{GOOGLE_RATING} stars</strong> {GOOGLE_REVIEW_COUNT} Google reviews
+    </a>
+  );
+}
+
 /** Makes the photo it sits on open full size. */
 function FullSize({ src, alt, title }: { src: string; alt: string; title: string }) {
   return (
@@ -50,6 +59,14 @@ function FullSize({ src, alt, title }: { src: string; alt: string; title: string
   );
 }
 
+function SilentVideo({ src, poster, title }: { src: string; poster: string; title: string }) {
+  return (
+    <video controls muted playsInline preload="none" poster={poster} aria-label={`${title}, video with no sound`}>
+      <source src={src} type="video/mp4" />
+    </video>
+  );
+}
+
 export default async function Home() {
   const roles = await getOpenRoles();
 
@@ -57,9 +74,23 @@ export default async function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessData) }} />
 
-      <SiteHeader />
+      <header className="site-header">
+        <div className="wrap">
+          <Image src="/logo.png" alt="All In One Home Improvement Services" width={1024} height={368} priority sizes="220px" />
+          <nav aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#reviews">Reviews</a>
+            {roles.length > 0 && <a href="#jobs">Jobs</a>}
+            <a className="button" href="#quote">
+              Get a quote
+            </a>
+          </nav>
+        </div>
+      </header>
 
-      <main id="top">
+      <main>
         <section className="hero">
           <Image className="hero-photo" src="/photos/wall3.jpg" alt="" fill priority sizes="110vw" />
           <div className="hero-text">
@@ -116,11 +147,6 @@ export default async function Home() {
                         <a className="button solid" href={PHONE_LINK}>
                           Call or text {PHONE}
                         </a>
-                        {title === "Snow removal" && (
-                          <Link className="button solid" href="/snow-contracts">
-                            Snow contracts
-                          </Link>
-                        )}
                       </div>
                       {video && <SilentVideo {...video} />}
                       {jobs.map(({ title: job, steps }) => (
@@ -278,13 +304,7 @@ export default async function Home() {
                 </p>
                 <p className="slogan">Why call 10 different people when you can call one? All In One.</p>
                 <p>
-                  <strong>Where we work:</strong> {TOWN_PAGES.map(({ slug, name }, index) => (
-                    <span key={slug}>
-                      {index > 0 && ", "}
-                      <Link href={`/${slug}`}>{name}</Link>
-                    </span>
-                  ))}{" "}
-                  and nearby. For bigger jobs and
+                  <strong>Where we work:</strong> {TOWNS.join(", ")} and nearby. For bigger jobs and
                   business properties, we also go to {BIG_JOB_TOWN}, where we have looked after the
                   grounds of a commercial property for 4 years.
                 </p>
@@ -387,24 +407,6 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="questions">
-          <div className="wrap questions">
-            <h2>
-              Common <i>questions</i>
-            </h2>
-            <div>
-              {QUESTIONS.map(({ question, answer, link }) => (
-                <details key={question}>
-                  <summary>{question}</summary>
-                  <p>
-                    {answer} {link && <Link href={link.href}>{link.text}</Link>}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section id="quote" className="dark">
           <div className="wrap quote">
             <div className="quote-text">
@@ -418,13 +420,35 @@ export default async function Home() {
                   {PHONE}
                 </a>
               </p>
+              <FacebookLink />
             </div>
             <QuoteForm />
           </div>
         </section>
       </main>
 
-      <SiteFooter />
+      <footer className="site-footer">
+        <div className="wrap">
+          <div>
+            <strong>All In One Home Improvement Services LLC</strong>
+            <span>Serving Poplar Grove, Caledonia, Rockford and nearby</span>
+            <span>Licensed and insured</span>
+          </div>
+          <div>
+            <a href={PHONE_LINK}>{PHONE}</a>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
+        </div>
+      </footer>
+
+      <div className="phone-bar">
+        <a className="button solid" href={PHONE_LINK}>
+          Call or text
+        </a>
+        <a className="button" href="#quote">
+          Free estimate
+        </a>
+      </div>
     </>
   );
 }

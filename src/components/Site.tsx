@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import FacebookLink from "@/components/FacebookLink";
 import { EMAIL, GOOGLE_LISTING, GOOGLE_RATING, GOOGLE_REVIEW_COUNT, PHONE, PHONE_LINK } from "@/content";
 import { getOpenRoles } from "@/hiring";
 import { TOWN_PAGES } from "@/towns";
@@ -49,6 +50,7 @@ export function SiteFooter() {
           <div>
             <a href={PHONE_LINK}>{PHONE}</a>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <FacebookLink />
           </div>
         </div>
       </footer>
