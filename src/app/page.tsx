@@ -273,7 +273,7 @@ export default async function Home() {
               </div>
               <div>
                 <h2>
-                  Started by Frank <i>13 years ago</i>
+                  Frank has done this work <i>for 13 years</i>
                 </h2>
                 <p>
                   It began with landscaping, and the work grew from there. We are licensed and insured.

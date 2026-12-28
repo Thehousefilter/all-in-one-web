@@ -34,7 +34,7 @@ export const TOWN_PAGES: Town[] = [
     permits: {
       text: [
         "The village has an outside company, B&F Construction Code Services, handle permits for bigger work such as decks, porches, additions, sheds and detached garages.",
-        "Fences and new windows go through the village itself, and may or may not need a permit, so ask before you start.",
+        "Fences and new windows go through the village itself, and may or may not need a permit.",
       ],
       source: "Village of Caledonia, building permits",
       url: "https://villageofcaledonia.com/building-permits-1",
@@ -64,7 +64,7 @@ export const TOWN_PAGES: Town[] = [
     permits: {
       text: [
         "Inside the village, decks, garages, sheds and pools need a zoning permit, and driveways have a permit of their own.",
-        "Not sure if you are inside the village? Look at your property tax bill. If it does not list the Village of Roscoe, you ask Winnebago County instead.",
+        "Not sure if you are inside the village? Look at your property tax bill. If it does not list the Village of Roscoe, permits come from Winnebago County instead.",
       ],
       source: "Village of Roscoe, licenses and permits",
       url: "https://www.roscoeil.gov/license-and-permits",
@@ -79,7 +79,7 @@ export const TOWN_PAGES: Town[] = [
     permits: {
       text: [
         "The city lists fences, decks, driveways, patios, siding and remodeling as work that may need a permit.",
-        "It asks you to call the Building Department at 815-547-7177 before you start, to find out about your project.",
+        "Whether a job needs one depends on the project, so the Building Department has to be asked before the work starts.",
       ],
       source: "City of Belvidere, Building Department",
       url: "https://www.belvidereil.gov/building/",
@@ -94,7 +94,7 @@ export const TOWN_PAGES: Town[] = [
     permits: {
       text: [
         "The city's Building Department gives out permits for building, remodeling and tearing down structures, and it has a separate form for fences.",
-        "For a deck, driveway or patio, ask the Building Department first, at 815-654-5033.",
+        "For a deck, driveway or patio, the Building Department has to be asked first.",
       ],
       source: "City of Loves Park, Building Department",
       url: "https://cityoflovespark.com/departments/building/",
