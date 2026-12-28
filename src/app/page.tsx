@@ -377,9 +377,7 @@ export default async function Home() {
               </h2>
               <div className="ratings">
                 <GoogleRating />
-                <a href={BBB_REVIEWS.url} target="_blank" rel="noopener noreferrer">
-                  {BBB_REVIEWS.text}
-                </a>
+                <p>{BBB_REVIEWS}</p>
               </div>
             </div>
             <div className="reviews">

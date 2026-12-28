@@ -11,10 +11,8 @@ export const GOOGLE_REVIEW_COUNT = 47;
 export const GOOGLE_LISTING = "https://maps.google.com/?cid=18186691599626099657";
 
 // From the BBB page on 2026-12-28. It shows no letter grade and no accreditation, so claim neither.
-export const BBB_REVIEWS = {
-  url: "https://www.bbb.org/us/il/poplar-grove/profile/landscape-contractors/all-in-one-0654-90024151/customer-reviews",
-  text: "5 out of 5 stars from 2 customer reviews on the Better Business Bureau site",
-};
+// No link and no logo: the page lists a 2017 start date, and BBB's rules keep the logo for licensed businesses.
+export const BBB_REVIEWS = "5 out of 5 stars from 2 customer reviews on the Better Business Bureau site";
 
 /** Each one has its own page: see towns.ts. */
 export const TOWNS = ["Poplar Grove", "Caledonia", "Rockford", "Roscoe", "Belvidere", "Loves Park", "Machesney Park"];
