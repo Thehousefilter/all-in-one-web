@@ -1,0 +1,46 @@
+name: Promote website to production
+
+# Points allinonehomepro.com at a private copy that has been checked. This is the
+# only step that changes the live website, and it is always started by hand.
+
+on:
+  workflow_dispatch:
+    inputs:
+      deployment_url:
+        description: "Address of the private copy, from the latest Deploy website (staged) run"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-vercel-deploy
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: team_uDUNvDgvHHaCg2JX1OCj07TS
+      PROJECT_NAME: all-in-one-web
+      DEPLOYMENT_URL: ${{ inputs.deployment_url }}
+    steps:
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Find the Vercel project
+        run: |
+          set -euo pipefail
+          id="$(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v9/projects/$PROJECT_NAME?teamId=$VERCEL_ORG_ID" | jq -er .id)"
+          echo "VERCEL_PROJECT_ID=$id" >> "$GITHUB_ENV"
+
+      - name: Go live
+        run: |
+          set -euo pipefail
+          npm install -g vercel@69.10.0
+          vercel promote "$DEPLOYMENT_URL" --yes --token="$VERCEL_TOKEN"
+          echo "Now live: $DEPLOYMENT_URL" >> "$GITHUB_STEP_SUMMARY"

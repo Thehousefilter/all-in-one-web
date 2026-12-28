@@ -15,3 +15,8 @@ npm ci
 npm run dev    # http://localhost:3001
 npm run build
 ```
+
+## Going live
+
+Merging to `main` builds a private copy on Vercel (the "Deploy website (staged)" workflow) and leaves
+the live site alone. To go live, run "Promote website to production" with that copy's address.
