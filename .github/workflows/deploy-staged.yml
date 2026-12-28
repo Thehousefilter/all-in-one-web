@@ -54,6 +54,16 @@ jobs:
             "https://api.vercel.com/v9/projects/$PROJECT_NAME?teamId=$VERCEL_ORG_ID" | jq -er .id)"
           echo "VERCEL_PROJECT_ID=$id" >> "$GITHUB_ENV"
 
+      - name: Make sure this project runs allinonehomepro.com
+        run: |
+          set -euo pipefail
+          curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID/domains?teamId=$VERCEL_ORG_ID" > /tmp/domains.json
+          if ! jq -e 'any(.domains[]; .name == "www.allinonehomepro.com")' /tmp/domains.json > /dev/null; then
+            echo "::error::www.allinonehomepro.com is not on the $PROJECT_NAME project. Stopping."
+            exit 1
+          fi
+
       - name: Build the private copy
         run: |
           set -euo pipefail
