@@ -1,0 +1,80 @@
+name: Deploy website (staged)
+
+# Builds a private copy of the website on Vercel from the main branch, or from the
+# branch of the new site so it can be checked before it is merged. The live
+# address keeps showing the current site: --skip-domain leaves it alone. Look at
+# the copy, then run "Promote website to production" to go live.
+#
+# Needs one repository secret, VERCEL_TOKEN: a Vercel token limited to the
+# all-in-one-web project.
+
+on:
+  push:
+    branches: [main, claude/project-thread-ok5k8r]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-vercel-deploy
+  cancel-in-progress: false
+
+jobs:
+  staged-deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      # Identifies the Vercel team. Not a secret.
+      VERCEL_ORG_ID: team_uDUNvDgvHHaCg2JX1OCj07TS
+      PROJECT_NAME: all-in-one-web
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check the code
+        run: |
+          npm ci
+          npm run lint
+          npx tsc --noEmit
+
+      - name: Find the Vercel project
+        run: |
+          set -euo pipefail
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::The VERCEL_TOKEN secret is missing."
+            exit 1
+          fi
+          id="$(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v9/projects/$PROJECT_NAME?teamId=$VERCEL_ORG_ID" | jq -er .id)"
+          echo "VERCEL_PROJECT_ID=$id" >> "$GITHUB_ENV"
+
+      - name: Make sure this project runs allinonehomepro.com
+        run: |
+          set -euo pipefail
+          curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID/domains?teamId=$VERCEL_ORG_ID" > /tmp/domains.json
+          if ! jq -e 'any(.domains[]; .name == "www.allinonehomepro.com")' /tmp/domains.json > /dev/null; then
+            echo "::error::www.allinonehomepro.com is not on the $PROJECT_NAME project. Stopping."
+            exit 1
+          fi
+
+      - name: Build the private copy
+        run: |
+          set -euo pipefail
+          npm install -g vercel@69.10.0
+          # Without git details, Vercel does not compare the commit author with the account owner.
+          rm -rf .git node_modules
+          url="$(vercel deploy --prod --skip-domain --yes --token="$VERCEL_TOKEN")"
+          {
+            echo "### Private copy ready"
+            echo ""
+            echo "Look at it, then run **Promote website to production** with this address to go live:"
+            echo ""
+            echo "\`$url\`"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,34 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
+import { SITE_URL } from "@/content";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = "All In One Home Improvement Services | Poplar Grove and Rockford, IL";
+const description =
+  "Landscaping, tree removal, concrete, carpentry and home remodeling around Poplar Grove, Caledonia and Rockford, Illinois. Get a free estimate or call (815) 516-3716.";
 
 export const metadata: Metadata = {
-  title: "All In One | Cinematic Home Improvement",
-  description: "Craftsmanship meets artistry in Landscaping, Hardscaping, and Remodeling.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", type: "website", images: ["/photos/wall3.jpg"] },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased cinematic-grain bg-charcoal text-foreground`}
-      >
-        {children}
-      </body>
+    <html lang="en" className={geist.variable}>
+      <body>{children}</body>
     </html>
   );
 }
