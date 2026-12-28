@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { ROLE_EXTRAS } from "@/content";
 
 // The office switches each role on and off, and edits its wording, in the CRM.
@@ -12,7 +13,7 @@ function isOpenRole(role: unknown): role is Role {
 }
 
 /** Roles that are open now. If the CRM does not answer, none, so the site never advertises a job that may be closed. */
-export async function getOpenRoles() {
+export const getOpenRoles = cache(async () => {
   try {
     const response = await fetch(HIRING_URL, { signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -23,4 +24,4 @@ export async function getOpenRoles() {
     console.error("Hiring roles could not be read, so they are hidden:", cause);
     return [];
   }
-}
+});
