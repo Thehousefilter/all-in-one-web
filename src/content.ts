@@ -10,18 +10,19 @@ export const GOOGLE_RATING = "4.9";
 export const GOOGLE_REVIEW_COUNT = 47;
 export const GOOGLE_LISTING = "https://maps.google.com/?cid=18186691599626099657";
 
-export const TOWNS = [
-  "Poplar Grove",
-  "Caledonia",
-  "Rockford",
-  "Roscoe",
-  "Belvidere",
-  "Loves Park",
-  "Machesney Park",
-];
+// From the BBB page on 2026-12-28. It shows no letter grade and no accreditation, so claim neither.
+export const BBB_REVIEWS = {
+  url: "https://www.bbb.org/us/il/poplar-grove/profile/landscape-contractors/all-in-one-0654-90024151/customer-reviews",
+  text: "5 out of 5 stars from 2 customer reviews on the Better Business Bureau site",
+};
+
+/** Each one has its own page: see towns.ts. */
+export const TOWNS = ["Poplar Grove", "Caledonia", "Rockford", "Roscoe", "Belvidere", "Loves Park", "Machesney Park"];
 
 // Farther away, so only for bigger jobs and business properties, not single lawns.
 export const BIG_JOB_TOWN = "Janesville, Wisconsin";
+
+export const SNOW_NEEDS = ["Driveway", "Walkways", "Parking lot", "Salting"];
 
 export const JOB_TYPES = [
   "Trees",
@@ -37,9 +38,9 @@ export const JOB_TYPES = [
   "Something else",
 ];
 
-type Photo = { src: string; alt: string; position?: string };
+export type Photo = { src: string; alt: string; position?: string };
 
-const PHOTOS = {
+export const PHOTOS = {
   oak: {
     src: "/photos/oak.jpg",
     alt: "A green lift in front of a very large oak tree, with a crew member and a trailer of logs on the street",
@@ -210,7 +211,7 @@ const PHOTOS = {
 } satisfies Record<string, Photo>;
 
 /** Short clips on the site itself. All of them have the sound taken off. */
-const CLIPS = {
+export const CLIPS = {
   remodel: {
     src: "/videos/house-remodel.mp4",
     poster: "/photos/remodel-kitchen-after.jpg",
@@ -445,7 +446,7 @@ export const SERVICES: Service[] = [
     text: "Lots, driveways and walkways plowed, cleared and salted through the winter.",
     details: [
       "We plow parking lots and driveways, clear walkways and put down salt through the winter, day or night.",
-      "Call or text us with your address, and we will talk about what you need.",
+      "For the whole season, ask us for a snow contract. Homes and businesses are both welcome.",
     ],
     card: PHOTOS.plowTruck,
     video: CLIPS.snow,
@@ -581,6 +582,60 @@ export const REVIEWS = [
     quote:
       "Purchased firewood from Frank. The wood that was delivered was perfect! Highly recommend doing business with him! He really stands behind his word.",
     name: "Living Waterz",
+  },
+];
+
+/** The prices are base prices from Frank, December 2026. Always say that we look at the property first. */
+export const QUESTIONS = [
+  {
+    question: "How much will my job cost?",
+    answer:
+      "It depends on the size of the job and what is there now, so we come and look, then give you an estimate. The estimate is free.",
+  },
+  {
+    question: "How much is lawn mowing?",
+    answer:
+      "Most visits start around $60. That includes weed whacking, and blowing off the driveway and the deck or patio. It is a base price: we look at your yard before we give you the actual price.",
+  },
+  {
+    question: "How much is it to plow my driveway?",
+    answer:
+      "The base price for one visit, salt included, is around $55 for a two-car driveway and around $75 for a three-car driveway. We look at your driveway before we give you the actual price.",
+  },
+  {
+    question: "How much does it cost to take down a tree?",
+    answer:
+      "It depends on where the tree stands. The same tree can cost hundreds in an open field, or thousands over a house. The more it hangs over, like power lines, fences or a roof, the bigger the risk. So we have to see it first.",
+  },
+  {
+    question: "How much does concrete cost?",
+    answer:
+      "We come out, measure, and sit down with you to talk about the price. The real size is often different from the guess: 200 square feet can turn out to be 400. We do flat work, in regular concrete or colored stamped concrete, which is custom work. We do not do foundations.",
+  },
+  {
+    question: "What should I have ready when I call?",
+    answer: "Your address, a few words about the job, and photos if you have them. You can text the photos to us.",
+  },
+  {
+    question: "Do you take small jobs?",
+    answer: "Yes. We trim one branch or take down the whole tree, and we redo one room or the whole house.",
+  },
+  {
+    question: "Are you licensed and insured?",
+    answer: "Yes, we are licensed and insured.",
+  },
+  {
+    question: "Can I see my deck before you build it?",
+    answer: "Yes. We design it in 3D, with the colors and railings, so you can see it before you decide.",
+  },
+  {
+    question: "Is there a warranty?",
+    answer: "That depends on the job. Some have one and some do not, so ask us when we give you the estimate.",
+  },
+  {
+    question: "Can you handle my snow all winter?",
+    answer: "Yes, for homes and businesses. Ask us for a snow contract, best in the fall before the first snow.",
+    link: { href: "/snow-contracts", text: "Snow contracts" },
   },
 ];
 
