@@ -767,6 +767,23 @@ html:has(dialog[open]) {
   line-height: 1.2;
 }
 
+.home-show {
+  display: grid;
+  grid-template-columns: minmax(0, 500px) 1fr;
+  align-items: center;
+  gap: 24px 48px;
+  margin-top: 88px;
+}
+
+.home-show .frame {
+  aspect-ratio: 4 / 3;
+}
+
+.home-show p {
+  max-width: 34em;
+  margin-top: 12px;
+}
+
 .history {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -981,6 +998,7 @@ blockquote footer {
   }
 
   .about,
+  .home-show,
   .quote {
     grid-template-columns: minmax(0, 1fr);
   }

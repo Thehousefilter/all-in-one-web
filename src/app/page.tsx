@@ -291,6 +291,23 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            <div className="home-show">
+              <div className="frame reveal">
+                <Image
+                  src="/photos/home-show.jpg"
+                  alt="The All In One tent at an indoor home show, with a board of job photos in front"
+                  fill
+                  sizes="(max-width: 900px) 100vw, 500px"
+                />
+              </div>
+              <div>
+                <h3>Out meeting people in 2026</h3>
+                <p>
+                  We set up our tent at the 2026 home show with photos of our jobs, and a mini putting course to keep the
+                  kids busy.
+                </p>
+              </div>
+            </div>
             <ol className="history">
               {HISTORY.map(({ when, what }) => (
                 <li className="reveal" key={what}>

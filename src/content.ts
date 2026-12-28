@@ -156,6 +156,46 @@ const PHOTOS = {
     src: "/photos/gutter.jpg",
     alt: "A cleared gutter and open downspout, seen from the roof",
   },
+  driveway: {
+    src: "/photos/driveway.jpg",
+    alt: "A wide new concrete driveway leading up to a white house with a two-car garage",
+  },
+  blockPatio: {
+    src: "/photos/block-patio.jpg",
+    alt: "A worker beside a freshly poured concrete patio with a low block wall around it",
+  },
+  stripedLawn: {
+    src: "/photos/striped-lawn.jpg",
+    alt: "A large lawn mowed in neat stripes under tall trees",
+  },
+  storeLawn: {
+    src: "/photos/lowes-lawn.jpg",
+    alt: "A freshly mowed lawn around a Lowe's sign",
+  },
+  bathBefore: {
+    src: "/photos/bath-before.jpg",
+    alt: "An old bathroom with a dark corner tub and a wall missing its panels",
+  },
+  bathDuring: {
+    src: "/photos/bath-during.jpg",
+    alt: "The same bathroom nearly done, with new tile, a new vanity and an open shower",
+  },
+  bathAfter: {
+    src: "/photos/bath-after.jpg",
+    alt: "The finished walk-in shower with a glass panel and a long floor drain",
+  },
+  kitchenBefore: {
+    src: "/photos/kitchen-before.jpg",
+    alt: "A house stripped to bare lumber, with tools and saws where the kitchen will go",
+  },
+  deck3d: {
+    src: "/photos/deck-3d.jpg",
+    alt: "A 3D computer design of a deck with stairs and white and black railings",
+  },
+  deckStairs: {
+    src: "/photos/deck-stairs.jpg",
+    alt: "The finished deck with stairs, a red-brown floor and white and black railings",
+  },
   firewood: { src: "/photos/firewood.jpg", alt: "Long rows of split and stacked firewood beside evergreen trees" },
 } satisfies Record<string, Photo>;
 
@@ -237,7 +277,44 @@ const LAWN_JOB: Job = {
   ],
 };
 
-export const BEFORE_AFTER_JOBS = [PATIO_JOB, BASEMENT_JOB, GARAGE_JOB, DOOR_JOB, LAWN_JOB, CULVERT_JOB];
+const BARE_LUMBER_JOB: Job = {
+  title: "From bare lumber to a kitchen",
+  text: "You could not tell it was going to be a kitchen.",
+  steps: [
+    { label: "Before", photo: PHOTOS.kitchenBefore },
+    { label: "After", photo: PHOTOS.kitchen },
+  ],
+};
+
+const BATHROOM_JOB: Job = {
+  title: "From old tub to walk-in shower",
+  text: "The dark corner tub is gone. New tile, new vanity and a glass panel.",
+  steps: [
+    { label: "Before", photo: PHOTOS.bathBefore },
+    { label: "Nearly done", photo: PHOTOS.bathDuring },
+    { label: "After", photo: PHOTOS.bathAfter },
+  ],
+};
+
+const DECK_JOB: Job = {
+  title: "From 3D design to real deck",
+  text: "We draw your deck in 3D, colors and all, so you can see it before you decide.",
+  steps: [
+    { label: "3D design", photo: PHOTOS.deck3d },
+    { label: "Built", photo: PHOTOS.deckStairs },
+  ],
+};
+
+export const BEFORE_AFTER_JOBS = [
+  PATIO_JOB,
+  BARE_LUMBER_JOB,
+  BATHROOM_JOB,
+  DECK_JOB,
+  GARAGE_JOB,
+  BASEMENT_JOB,
+  LAWN_JOB,
+  CULVERT_JOB,
+];
 
 type Service = {
   title: string;
@@ -272,7 +349,7 @@ export const SERVICES: Service[] = [
     ],
     card: PHOTOS.patio,
     jobs: [PATIO_JOB],
-    photos: [PHOTOS.patio, PHOTOS.wallPatio, PHOTOS.wallBuild],
+    photos: [PHOTOS.driveway, PHOTOS.patio, PHOTOS.blockPatio, PHOTOS.wallPatio, PHOTOS.wallBuild],
   },
   {
     title: "Landscaping and lawns",
@@ -283,7 +360,15 @@ export const SERVICES: Service[] = [
     ],
     card: PHOTOS.rockBed,
     jobs: [CULVERT_JOB, LAWN_JOB],
-    photos: [PHOTOS.mowedLawn, PHOTOS.leafTrailer, PHOTOS.stones, PHOTOS.steps, PHOTOS.gutter],
+    photos: [
+      PHOTOS.stripedLawn,
+      PHOTOS.storeLawn,
+      PHOTOS.mowedLawn,
+      PHOTOS.leafTrailer,
+      PHOTOS.stones,
+      PHOTOS.steps,
+      PHOTOS.gutter,
+    ],
   },
   {
     title: "Home remodeling",
@@ -293,8 +378,8 @@ export const SERVICES: Service[] = [
       "Tell us what you want changed, and we will come and look at it with you.",
     ],
     card: PHOTOS.kitchen,
-    jobs: [KITCHEN_JOB, BASEMENT_JOB],
-    photos: [PHOTOS.shower, PHOTOS.bathroom, PHOTOS.livingRoom, PHOTOS.kitchen, PHOTOS.kitchenGoingIn],
+    jobs: [BARE_LUMBER_JOB, BATHROOM_JOB, KITCHEN_JOB, BASEMENT_JOB],
+    photos: [PHOTOS.shower, PHOTOS.bathroom, PHOTOS.livingRoom, PHOTOS.kitchenGoingIn],
   },
   {
     title: "Siding, soffit and fascia",
@@ -312,9 +397,11 @@ export const SERVICES: Service[] = [
     text: "New decks, railings, stairs and fences, and refinishing for older ones.",
     details: [
       "We build new decks, railings, stairs and fences.",
+      "We design your deck in 3D first, with the colors and railings, so you can see it before you decide.",
       "If yours is still solid but looks worn, ask us about refinishing it.",
     ],
     card: PHOTOS.deck,
+    jobs: [DECK_JOB],
     photos: [PHOTOS.deck, PHOTOS.fence],
   },
   {
@@ -353,9 +440,10 @@ export const GALLERY: (Photo & { title: string; job: string; size?: "big" })[] =
     job: "Tree service",
   },
   {
-    ...PHOTOS.kitchen,
-    title: "White kitchen, stone-top island",
-    job: "Remodeling",
+    ...PHOTOS.driveway,
+    title: "New concrete driveway",
+    job: "Concrete",
+    position: "50% 70%",
   },
   {
     ...PHOTOS.steps,
@@ -368,7 +456,7 @@ export const GALLERY: (Photo & { title: string; job: string; size?: "big" })[] =
     job: "Tree service",
     position: "50% 92%",
   },
-  { ...PHOTOS.mowedLawn, title: "Fresh cut", job: "Lawn care", position: "50% 70%" },
+  { ...PHOTOS.stripedLawn, title: "Fresh cut", job: "Lawn care" },
   { ...PHOTOS.leafTrailer, title: "A full load of leaves", job: "Fall clean up", position: "50% 60%" },
   { ...PHOTOS.shower, title: "Walk-in shower", job: "Remodeling" },
 ];
