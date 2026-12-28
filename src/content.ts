@@ -621,6 +621,10 @@ export const QUESTIONS = [
     answer: "Yes. We trim one branch or take down the whole tree, and we redo one room or the whole house.",
   },
   {
+    question: "Who gets the permits?",
+    answer: "We do. If your job needs a permit, we pull it for you.",
+  },
+  {
     question: "Are you licensed and insured?",
     answer: "Yes, we are licensed and insured.",
   },

@@ -95,7 +95,7 @@ export default async function TownPage(props: Props) {
               {permits.text.map((line) => (
                 <p key={line}>{line}</p>
               ))}
-              <p>Ask us who takes care of the permit when we give you the estimate.</p>
+              <p>If your job needs a permit, we pull it for you.</p>
               <p className="source">
                 From the{" "}
                 <a href={permits.url} target="_blank" rel="noopener noreferrer">
