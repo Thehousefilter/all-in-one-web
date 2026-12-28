@@ -316,6 +316,15 @@ a {
   letter-spacing: 1px;
 }
 
+.hero-text .licensed {
+  margin-top: -12px;
+  font-weight: 700;
+}
+
+.licensed span {
+  color: var(--lime);
+}
+
 @keyframes slow-zoom {
   to {
     transform: scale(1.12);
@@ -1034,8 +1043,12 @@ blockquote footer {
   padding-block: 48px;
 }
 
-.site-footer strong {
+.site-footer strong,
+.site-footer span {
   display: block;
+}
+
+.site-footer strong {
   font-size: 20px;
 }
 

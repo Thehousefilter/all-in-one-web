@@ -171,7 +171,7 @@ const PHOTOS = {
   },
   storeLawn: {
     src: "/photos/store-lawn.jpg",
-    alt: "A freshly mowed lawn around a Lowe's sign",
+    alt: "A freshly mowed lawn around a store sign beside a parking lot",
   },
   bathBefore: {
     src: "/photos/bath-before.jpg",

@@ -109,6 +109,9 @@ export default async function Home() {
               </a>
             </div>
             <GoogleRating />
+            <p className="licensed">
+              <span aria-hidden="true">✓</span> Licensed and insured
+            </p>
           </div>
         </section>
 
@@ -296,7 +299,7 @@ export default async function Home() {
                   Started by Frank <i>13 years ago</i>
                 </h2>
                 <p>
-                  It began with landscaping, and the work grew from there.
+                  It began with landscaping, and the work grew from there. We are licensed and insured.
                 </p>
                 <p className="slogan">Why call 10 different people when you can call one? All In One.</p>
                 <p>
@@ -427,6 +430,7 @@ export default async function Home() {
           <div>
             <strong>All In One Home Improvement Services LLC</strong>
             <span>Serving Poplar Grove, Caledonia, Rockford and nearby</span>
+            <span>Licensed and insured</span>
           </div>
           <div>
             <a href={PHONE_LINK}>{PHONE}</a>
