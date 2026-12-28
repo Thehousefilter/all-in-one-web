@@ -111,7 +111,7 @@ a {
 }
 
 .frame img,
-.tile img {
+.tile > img {
   object-fit: cover;
   transition: transform 0.9s var(--ease);
 }
@@ -347,6 +347,7 @@ a {
 }
 
 .service {
+  position: relative;
   background: #fff;
   box-shadow: 0 1px 4px rgb(16 32 15 / 0.16);
   transition: box-shadow 0.5s;
@@ -360,9 +361,9 @@ a {
   aspect-ratio: 4 / 3;
 }
 
-.service:hover img,
-.labeled:hover img,
-.tile:hover img {
+.service:hover .frame img,
+.labeled:hover .frame img,
+.tile:hover > img {
   transform: scale(1.08);
 }
 
@@ -372,7 +373,7 @@ a {
   padding: 30px;
 }
 
-.service-text p {
+.service-text > p {
   color: var(--muted);
 }
 
@@ -383,7 +384,7 @@ a {
   color: #fff;
 }
 
-.plain p {
+.plain .service-text > p {
   color: #e4ece1;
 }
 
@@ -399,6 +400,141 @@ a {
   height: 100%;
   min-height: 200px;
   aspect-ratio: auto;
+}
+
+/* Cards and photos that open. The button covers the whole card. */
+.opener {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* On photos the button has no text, so it is the cover itself. */
+.opener:empty {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+
+.opener::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+
+.opener:focus-visible {
+  outline: 0;
+}
+
+.opener:focus-visible::after {
+  outline: 3px solid #4f9a3d;
+  outline-offset: -3px;
+}
+
+.opener span {
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+
+.service:hover .opener span {
+  transform: translateX(4px);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.popup {
+  width: min(960px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+.popup::backdrop {
+  background: rgb(9 24 13 / 0.82);
+}
+
+.popup[open] {
+  animation: rise 0.4s var(--ease);
+}
+
+.popup-body {
+  display: grid;
+  gap: 18px;
+  padding: 0 clamp(20px, 4vw, 44px) clamp(20px, 4vw, 44px);
+}
+
+.popup h3 {
+  font-size: clamp(30px, 5vw, 48px);
+}
+
+.popup p {
+  max-width: 38em;
+}
+
+.popup .close {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  justify-self: end;
+  margin-right: calc(-1 * clamp(20px, 4vw, 44px));
+  padding: 14px 20px;
+  border: 0;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.popup-photos {
+  columns: 2 280px;
+  column-gap: 8px;
+  margin-top: 10px;
+}
+
+.popup-photos img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 8px;
+  break-inside: avoid;
+}
+
+.full-size {
+  width: fit-content;
+  max-width: calc(100% - 32px);
+}
+
+.full-size .popup-body {
+  gap: 0;
+  padding: 0;
+}
+
+.full-size .close {
+  margin: 0;
+}
+
+.full-size img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 150px);
+  margin: 0 auto;
+}
+
+.full-size p {
+  padding: 12px 20px;
+  font-weight: 800;
 }
 
 /* Before and after */
@@ -474,7 +610,7 @@ a {
   color: #fff;
 }
 
-.tile strong {
+.tile figcaption strong {
   display: block;
   font-size: 25px;
   font-weight: 900;
@@ -483,7 +619,7 @@ a {
   text-transform: uppercase;
 }
 
-.tile span {
+.tile figcaption span {
   display: block;
   margin-bottom: 6px;
   font-size: 15px;
@@ -494,7 +630,7 @@ a {
 }
 
 @media (hover: hover) {
-  .tile:not(:hover) span {
+  .tile:not(:hover) figcaption span {
     opacity: 0;
     transform: translateY(12px);
   }
@@ -522,6 +658,10 @@ a {
   aspect-ratio: 3 / 4;
 }
 
+.videos p {
+  margin-top: 10px;
+}
+
 .videos {
   display: flex;
   flex-wrap: wrap;
@@ -547,6 +687,13 @@ a {
 .about p {
   max-width: 34em;
   margin-top: 20px;
+}
+
+.about .slogan {
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .award {

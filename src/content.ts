@@ -18,6 +18,9 @@ export const TOWNS = [
   "Machesney Park",
 ];
 
+// Farther away, so only for bigger jobs and business properties, not single lawns.
+export const BIG_JOB_TOWN = "Janesville, Wisconsin";
+
 export const JOB_TYPES = [
   "Trees",
   "Concrete",
@@ -33,76 +36,148 @@ export const JOB_TYPES = [
 
 type Photo = { src: string; alt: string; position?: string };
 
-export const SERVICES: { title: string; text: string; photo?: Photo }[] = [
+const PHOTOS = {
+  oak: {
+    src: "/photos/oak.jpg",
+    alt: "A green lift in front of a very large oak tree, with a crew member and a trailer of logs on the street",
+  },
+  treetop: { src: "/photos/treetop.jpg", alt: "A worker in a lift at the very top of a tall tree" },
+  lift: { src: "/photos/lift.jpg", alt: "A yellow lift raising a worker beside a tall tree" },
+  stump: { src: "/photos/stump.jpg", alt: "A very wide tree trunk cut close to the ground" },
+  patio: { src: "/photos/patio.jpg", alt: "A finished gray stamped concrete patio behind a white house" },
+  wallPatio: {
+    src: "/photos/wall3.jpg",
+    alt: "Workers finishing a new concrete patio held up by a new timber wall behind a white house",
+  },
+  wallBuild: {
+    src: "/photos/wall4.jpg",
+    alt: "The new timber wall being built along the side of the house, with the ground dug out behind it",
+  },
+  rockBed: {
+    src: "/photos/drain2.jpg",
+    alt: "A small block wall and a bed of round stones beside a driveway",
+  },
+  drain: { src: "/photos/drain1.jpg", alt: "A driveway edge dug up around a drain pipe, with marker flags" },
+  newLawn: { src: "/photos/grass-after.jpg", alt: "A shopping center sign surrounded by a full green lawn" },
+  stones: {
+    src: "/photos/stones.jpg",
+    alt: "A stone path by a pool, with the left stones dirty and the right stones cleaned",
+  },
+  steps: { src: "/photos/steps.jpg", alt: "Stone steps with the bottom step dirty and the upper steps cleaned" },
+  kitchen: {
+    src: "/photos/kitchen.jpg",
+    alt: "A white kitchen with a stone-top island, four stools and lights under the cabinets",
+  },
+  deck: {
+    src: "/photos/deck.jpg",
+    alt: "A finished brown deck with white posts and black railings along the back of a house",
+  },
+  firewood: { src: "/photos/firewood.jpg", alt: "Long rows of split and stacked firewood beside evergreen trees" },
+} satisfies Record<string, Photo>;
+
+type Service = {
+  title: string;
+  /** One line on the card. */
+  text: string;
+  /** Shown when the card is opened. */
+  details: string[];
+  /** The first photo is also the one on the card. */
+  photos: Photo[];
+};
+
+export const SERVICES: Service[] = [
   {
     title: "Tree service",
     text: "Removal, trimming and stumps, from one branch to a whole tree.",
-    photo: { src: "/photos/oak.jpg", alt: "A green lift in front of a very large oak tree, with a crew member and a trailer of logs on the street" },
+    details: [
+      "We take down whole trees, trim the ones you want to keep, and take care of the stumps.",
+      "For the tall ones we bring in a lift, so the crew can work right at the top of the tree.",
+    ],
+    photos: [PHOTOS.oak, PHOTOS.treetop, PHOTOS.lift, PHOTOS.stump],
   },
   {
     title: "Concrete",
     text: "Driveways, patios and stamped concrete, plus retaining walls.",
-    photo: { src: "/photos/patio.jpg", alt: "A finished gray stamped concrete patio behind a white house" },
+    details: [
+      "We pour driveways and patios, plain or stamped to look like stone.",
+      "If the ground needs holding back first, we build the retaining wall and put in the drainage too.",
+    ],
+    photos: [PHOTOS.patio, PHOTOS.wallPatio, PHOTOS.wallBuild],
   },
   {
     title: "Landscaping and lawns",
-    text: "Mowing, spring and fall clean up, drainage, ponds and planting beds.",
-    photo: { src: "/photos/drain2.jpg", alt: "A small block wall and a bed of round stones beside a driveway" },
+    text: "Mowing, spring and fall clean up, mulch, drainage, ponds and planting beds.",
+    details: [
+      "This is where All In One started. We mow, clean up in spring and fall, plant beds, put in new lawns, fix drainage and clean stone.",
+      "We also run a BB 302 bark blower, a machine that blows mulch into place, even up very steep hills.",
+    ],
+    photos: [PHOTOS.rockBed, PHOTOS.newLawn, PHOTOS.stones, PHOTOS.steps, PHOTOS.drain],
   },
   {
     title: "Home remodeling",
     text: "Kitchens, ceilings, additions and other inside work.",
-    photo: { src: "/photos/kitchen.jpg", alt: "A white kitchen with a stone-top island, four stools and lights under the cabinets" },
+    details: [
+      "We do full kitchen remodels, ceilings, additions and other work inside the house.",
+      "Tell us what you want changed, and we will come and look at it with you.",
+    ],
+    photos: [PHOTOS.kitchen],
   },
   {
     title: "Decks, fences and carpentry",
     text: "New decks, railings, stairs and fences, and refinishing for older ones.",
-    photo: { src: "/photos/deck.jpg", alt: "A finished brown deck with white posts and black railings along the back of a house" },
+    details: [
+      "We build new decks, railings, stairs and fences.",
+      "If yours is still solid but looks worn, ask us about refinishing it.",
+    ],
+    photos: [PHOTOS.deck],
   },
-  { title: "Snow removal", text: "Driveways and walkways plowed, cleared and salted through the winter." },
+  {
+    title: "Snow removal",
+    text: "Driveways and walkways plowed, cleared and salted through the winter.",
+    details: [
+      "We plow driveways, clear walkways and put down salt through the winter.",
+      "Call or text us with your address, and we will talk about what you need.",
+    ],
+    photos: [],
+  },
   {
     title: "Firewood",
     text: "Split firewood for sale. Call or text us to ask about it.",
-    photo: { src: "/photos/firewood.jpg", alt: "Long rows of split and stacked firewood beside evergreen trees" },
+    details: ["We sell split firewood. Call or text us to ask what we have right now."],
+    photos: [PHOTOS.firewood],
   },
 ];
 
 export const GALLERY: (Photo & { title: string; job: string; size?: "big" })[] = [
   {
-    src: "/photos/stones.jpg",
-    alt: "A stone path by a pool, with the left stones dirty and the right stones cleaned",
+    ...PHOTOS.stones,
     title: "Stone path, before and after",
     job: "Cleaning",
     size: "big",
   },
   {
-    src: "/photos/treetop.jpg",
-    alt: "A worker in a lift at the very top of a tall tree",
+    ...PHOTOS.treetop,
     title: "Up in the treetop",
     job: "Tree service",
   },
   {
-    src: "/photos/stump.jpg",
-    alt: "A very wide tree trunk cut close to the ground",
+    ...PHOTOS.stump,
     title: "Big tree, cut at the base",
     job: "Tree service",
   },
   {
-    src: "/photos/drain1.jpg",
-    alt: "A driveway edge dug up around a drain pipe, with marker flags",
+    ...PHOTOS.drain,
     title: "Driveway drain",
     job: "Drainage",
     position: "50% 88%",
   },
   {
-    src: "/photos/steps.jpg",
-    alt: "Stone steps with the bottom step dirty and the upper steps cleaned",
+    ...PHOTOS.steps,
     title: "Stone steps, before and after",
     job: "Cleaning",
   },
   {
-    src: "/photos/lift.jpg",
-    alt: "A yellow lift raising a worker beside a tall tree",
+    ...PHOTOS.lift,
     title: "Lift work in the back yard",
     job: "Tree service",
     position: "50% 92%",
@@ -141,9 +216,9 @@ export const GRASS_JOB: (Photo & { caption: string })[] = [
 ];
 
 export const VIDEOS = [
-  "https://www.facebook.com/share/r/1Dz9Qo3YTY/",
-  "https://www.facebook.com/share/v/1AZiN4xJQL/",
-  "https://www.facebook.com/share/v/1Gw7Ft8k56/",
+  { title: "Concrete job", url: "https://www.facebook.com/share/r/1Dz9Qo3YTY/" },
+  { title: "Bark blower, video 1", url: "https://www.facebook.com/share/v/1AZiN4xJQL/" },
+  { title: "Bark blower, video 2", url: "https://www.facebook.com/share/v/1Gw7Ft8k56/" },
 ];
 
 export const REVIEWS = [

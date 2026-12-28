@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Popup from "@/components/Popup";
 import QuoteForm from "@/components/QuoteForm";
 import {
+  BIG_JOB_TOWN,
   EMAIL,
   GALLERY,
   GOOGLE_LISTING,
@@ -26,7 +28,7 @@ const businessData = {
   telephone: "+1-815-516-3716",
   email: EMAIL,
   image: `${SITE_URL}/photos/wall3.jpg`,
-  areaServed: TOWNS.map((town) => `${town}, IL`),
+  areaServed: [...TOWNS.map((town) => `${town}, IL`), BIG_JOB_TOWN],
 };
 
 function GoogleRating() {
@@ -35,6 +37,18 @@ function GoogleRating() {
       <span aria-hidden="true">★★★★★</span>
       <strong>{GOOGLE_RATING} stars</strong> {GOOGLE_REVIEW_COUNT} Google reviews
     </a>
+  );
+}
+
+/** Makes the photo it sits on open full size. */
+function FullSize({ src, alt, title }: { src: string; alt: string; title: string }) {
+  return (
+    <Popup label={`Open photo: ${title}`} className="full-size">
+      {/* The plain file, so it shows whole and at its own size. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} loading="lazy" />
+      <p>{title}</p>
+    </Popup>
   );
 }
 
@@ -85,16 +99,38 @@ export default function Home() {
           <div className="wrap">
             <h2>What we do</h2>
             <div className="services">
-              {SERVICES.map(({ title, text, photo }) => (
-                <article className={photo ? "service reveal" : "service plain reveal"} key={title}>
-                  {photo && (
+              {SERVICES.map(({ title, text, details, photos }) => (
+                <article className={photos.length ? "service reveal" : "service plain reveal"} key={title}>
+                  {photos[0] && (
                     <div className="frame">
-                      <Image src={photo.src} alt={photo.alt} style={{ objectPosition: photo.position }} fill sizes="(max-width: 700px) 100vw, 400px" />
+                      <Image src={photos[0].src} alt={photos[0].alt} fill sizes="(max-width: 700px) 100vw, 400px" />
                     </div>
                   )}
                   <div className="service-text">
                     <h3>{title}</h3>
                     <p>{text}</p>
+                    <Popup label={`More about ${title}`} text="See more">
+                      <h3>{title}</h3>
+                      {details.map((line) => (
+                        <p key={line}>{line}</p>
+                      ))}
+                      <div className="buttons">
+                        <a className="button" href="#quote">
+                          Get a free estimate
+                        </a>
+                        <a className="button solid" href={PHONE_LINK}>
+                          Call or text {PHONE}
+                        </a>
+                      </div>
+                      {photos.length > 0 && (
+                        <div className="popup-photos">
+                          {photos.map(({ src, alt }) => (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img key={src} src={src} alt={alt} loading="lazy" />
+                          ))}
+                        </div>
+                      )}
+                    </Popup>
                   </div>
                 </article>
               ))}
@@ -140,7 +176,7 @@ export default function Home() {
               <h2>
                 Our work <i>gallery</i>
               </h2>
-              <p>Every photo here is a real job by our crew.</p>
+              <p>Every photo here is a real job by our crew. Click one to see it full size.</p>
             </div>
             <div className="gallery">
               {GALLERY.map(({ src, alt, position, title, job, size }) => (
@@ -156,6 +192,7 @@ export default function Home() {
                     <span>{job}</span>
                     <strong>{title}</strong>
                   </figcaption>
+                  <FullSize src={src} alt={alt} title={title} />
                 </figure>
               ))}
             </div>
@@ -170,15 +207,19 @@ export default function Home() {
                     <Image src={src} alt={alt} fill sizes="(max-width: 700px) 50vw, 382px" />
                   </div>
                   <figcaption>{caption}</figcaption>
+                  <FullSize src={src} alt={alt} title={caption} />
                 </figure>
               ))}
             </div>
             <div className="videos">
-              <h3>Watch the crew work</h3>
+              <div>
+                <h3>Watch the crew work</h3>
+                <p>Our BB 302 bark blower puts down mulch, even up very steep hills.</p>
+              </div>
               <div className="buttons">
-                {VIDEOS.map((url, index) => (
+                {VIDEOS.map(({ title, url }) => (
                   <a className="button solid" key={url} href={url} target="_blank" rel="noopener noreferrer">
-                    <span aria-hidden="true">▶</span> Job video {index + 1}
+                    <span aria-hidden="true">▶</span> {title}
                   </a>
                 ))}
               </div>
@@ -202,11 +243,12 @@ export default function Home() {
                   Started by Frank <i>13 years ago</i>
                 </h2>
                 <p>
-                  It began with landscaping, and the work grew from there. Now one number covers the yard, the driveway
-                  and the kitchen.
+                  It began with landscaping, and the work grew from there.
                 </p>
+                <p className="slogan">Why call 10 different people when you can call one? All In One.</p>
                 <p>
-                  <strong>Where we work:</strong> {TOWNS.join(", ")} and nearby.
+                  <strong>Where we work:</strong> {TOWNS.join(", ")} and nearby. For bigger jobs and
+                  business properties, we also go to {BIG_JOB_TOWN}.
                 </p>
                 <div className="award">
                   <Image
