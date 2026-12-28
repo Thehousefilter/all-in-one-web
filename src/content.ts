@@ -1,5 +1,6 @@
 export const PHONE = "(815) 516-3716";
 export const PHONE_LINK = "tel:+18155163716";
+export const TEXT_LINK = "sms:+18155163716";
 export const EMAIL = "allinonethebestone@gmail.com";
 export const SITE_URL = "https://www.allinonehomepro.com";
 
@@ -196,8 +197,40 @@ const PHOTOS = {
     src: "/photos/deck-stairs.jpg",
     alt: "The finished deck with stairs, a red-brown floor and white and black railings",
   },
+  plowTruck: {
+    src: "/photos/snow-plow-truck.jpg",
+    alt: "A white truck with a red plow and its lights on, clearing a snowy lot at night",
+  },
+  plowBlade: { src: "/photos/snow-blade.jpg", alt: "A red plow blade pushing up a tall bank of snow near a red barn" },
+  plowedEntrance: { src: "/photos/snow-entrance.jpg", alt: "The drive in front of a building, plowed at night" },
+  saltedWalk: { src: "/photos/snow-salt.jpg", alt: "Salt spread over a snowy entrance and drive" },
+  plowedStation: { src: "/photos/snow-station.jpg", alt: "The snow cleared around the pumps of a gas station at dusk" },
   firewood: { src: "/photos/firewood.jpg", alt: "Long rows of split and stacked firewood beside evergreen trees" },
 } satisfies Record<string, Photo>;
+
+/** Short clips on the site itself. All of them have the sound taken off. */
+const CLIPS = {
+  remodel: {
+    src: "/videos/house-remodel.mp4",
+    poster: "/photos/remodel-kitchen-after.jpg",
+    title: "Whole house remodel",
+    text: "Kitchen, living room, bathrooms and basement, before and after.",
+  },
+  gutter: {
+    src: "/videos/gutter-unclog.mp4",
+    poster: "/photos/gutter-video.jpg",
+    title: "Unclogging a gutter",
+    text: "One good pull, and it all rushes out the bottom.",
+  },
+  snow: {
+    src: "/videos/snow-clearing.mp4",
+    poster: "/photos/snow-video.jpg",
+    title: "Snow crew at night",
+    text: "Our skid steer clearing the front of a row of stores.",
+  },
+};
+
+export const CLIPS_ON_PAGE = [CLIPS.remodel, CLIPS.gutter, CLIPS.snow];
 
 /** One job from start to finish. The first step is the "before" and the last one is the "after". */
 type Job = { title: string; text: string; steps: { label: string; photo: Photo }[] };
@@ -324,6 +357,7 @@ type Service = {
   details: string[];
   /** The photo on the card. Without one the card is plain green. */
   card?: Photo;
+  video?: typeof CLIPS.snow;
   jobs?: Job[];
   photos: Photo[];
 };
@@ -359,6 +393,7 @@ export const SERVICES: Service[] = [
       "We also run a BB 302 bark blower, a machine that blows mulch into place, even up very steep hills.",
     ],
     card: PHOTOS.rockBed,
+    video: CLIPS.gutter,
     jobs: [CULVERT_JOB, LAWN_JOB],
     photos: [
       PHOTOS.stripedLawn,
@@ -406,12 +441,14 @@ export const SERVICES: Service[] = [
   },
   {
     title: "Snow removal",
-    text: "Driveways and walkways plowed, cleared and salted through the winter.",
+    text: "Lots, driveways and walkways plowed, cleared and salted through the winter.",
     details: [
-      "We plow driveways, clear walkways and put down salt through the winter.",
+      "We plow parking lots and driveways, clear walkways and put down salt through the winter, day or night.",
       "Call or text us with your address, and we will talk about what you need.",
     ],
-    photos: [],
+    card: PHOTOS.plowTruck,
+    video: CLIPS.snow,
+    photos: [PHOTOS.plowBlade, PHOTOS.plowedEntrance, PHOTOS.plowedStation, PHOTOS.saltedWalk],
   },
   {
     title: "Firewood",
@@ -483,6 +520,25 @@ export const VIDEOS = [
   { title: "Concrete job", url: "https://www.facebook.com/share/r/1Dz9Qo3YTY/" },
   { title: "Bark blower, video 1", url: "https://www.facebook.com/share/v/1AZiN4xJQL/" },
   { title: "Bark blower, video 2", url: "https://www.facebook.com/share/v/1Gw7Ft8k56/" },
+];
+
+/** Crews with a job open now. Take a role out of the list to stop showing it; with none, the whole section goes. */
+export const HIRING: { service: string; title: string; text: string[]; photo: Photo }[] = [
+  {
+    service: "Landscaping and lawns",
+    title: "Landscapers",
+    text: ["We are looking for landscapers to join our crew. Call or text us to apply."],
+    photo: PHOTOS.stripedLawn,
+  },
+  {
+    service: "Snow removal",
+    title: "Winter snow crew",
+    text: [
+      "Snow shovelers: reliable, with your own transportation, and ready for hard work in extreme winter conditions.",
+      "Plow drivers: experience required, and you must have your own truck and plow.",
+    ],
+    photo: PHOTOS.plowBlade,
+  },
 ];
 
 export const REVIEWS = [

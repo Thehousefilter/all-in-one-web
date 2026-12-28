@@ -4,17 +4,20 @@ import QuoteForm from "@/components/QuoteForm";
 import {
   BEFORE_AFTER_JOBS,
   BIG_JOB_TOWN,
+  CLIPS_ON_PAGE,
   EMAIL,
   GALLERY,
   GOOGLE_LISTING,
   GOOGLE_RATING,
   GOOGLE_REVIEW_COUNT,
+  HIRING,
   HISTORY,
   PHONE,
   PHONE_LINK,
   REVIEWS,
   SERVICES,
   SITE_URL,
+  TEXT_LINK,
   TOWNS,
   VIDEOS,
   WALL_STEPS,
@@ -52,6 +55,14 @@ function FullSize({ src, alt, title }: { src: string; alt: string; title: string
   );
 }
 
+function SilentVideo({ src, poster, title }: { src: string; poster: string; title: string }) {
+  return (
+    <video controls muted playsInline preload="none" poster={poster} aria-label={`${title}, video with no sound`}>
+      <source src={src} type="video/mp4" />
+    </video>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -65,6 +76,7 @@ export default function Home() {
             <a href="#services">Services</a>
             <a href="#about">About</a>
             <a href="#reviews">Reviews</a>
+            {HIRING.length > 0 && <a href="#jobs">Jobs</a>}
             <a className="button" href="#quote">
               Get a quote
             </a>
@@ -99,12 +111,17 @@ export default function Home() {
           <div className="wrap">
             <h2>What we do</h2>
             <div className="services">
-              {SERVICES.map(({ title, text, details, card, jobs = [], photos }) => (
+              {SERVICES.map(({ title, text, details, card, video, jobs = [], photos }) => (
                 <article className={card ? "service reveal" : "service plain reveal"} key={title}>
                   {card && (
                     <div className="frame">
                       <Image src={card.src} alt={card.alt} fill sizes="(max-width: 700px) 100vw, 400px" />
                     </div>
+                  )}
+                  {HIRING.some((role) => role.service === title) && (
+                    <a className="hiring-tag" href="#jobs">
+                      We&rsquo;re hiring
+                    </a>
                   )}
                   <div className="service-text">
                     <h3>{title}</h3>
@@ -122,6 +139,7 @@ export default function Home() {
                           Call or text {PHONE}
                         </a>
                       </div>
+                      {video && <SilentVideo {...video} />}
                       {jobs.map(({ title: job, steps }) => (
                         <div className="popup-steps" key={job}>
                           {steps.map(({ label, photo }) => (
@@ -232,22 +250,26 @@ export default function Home() {
                 </article>
               ))}
             </div>
+            <div className="clips">
+              {CLIPS_ON_PAGE.map((clip) => (
+                <figure key={clip.src}>
+                  <SilentVideo {...clip} />
+                  <figcaption>
+                    <h3>{clip.title}</h3>
+                    <p>{clip.text}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
             <div className="videos">
-              <video controls muted playsInline preload="none" poster="/photos/remodel-kitchen-after.jpg" aria-label="House remodel, before and after, no sound">
-                <source src="/videos/house-remodel.mp4" type="video/mp4" />
-              </video>
-              <div>
-                <h3>Watch a whole house remodel</h3>
-                <p>Kitchen, living room, bathrooms and basement, before and after, in 45 seconds.</p>
-                <h3>More from the crew</h3>
-                <p>Our BB 302 bark blower puts down mulch, even up very steep hills.</p>
-                <div className="buttons">
-                  {VIDEOS.map(({ title, url }) => (
-                    <a className="button solid" key={url} href={url} target="_blank" rel="noopener noreferrer">
-                      <span aria-hidden="true">▶</span> {title}
-                    </a>
-                  ))}
-                </div>
+              <h3>More videos</h3>
+              <p>Our BB 302 bark blower puts down mulch, even up very steep hills.</p>
+              <div className="buttons">
+                {VIDEOS.map(({ title, url }) => (
+                  <a className="button solid" key={url} href={url} target="_blank" rel="noopener noreferrer">
+                    <span aria-hidden="true">▶</span> {title}
+                  </a>
+                ))}
               </div>
             </div>
           </div>
@@ -319,6 +341,42 @@ export default function Home() {
             </ol>
           </div>
         </section>
+
+        {HIRING.length > 0 && (
+          <section id="jobs" className="dark">
+            <div className="wrap">
+              <div className="section-head">
+                <h2>
+                  We&rsquo;re hiring. <em>Join the crew.</em>
+                </h2>
+                <p>Call or text us at {PHONE} with your name and what you have done before.</p>
+              </div>
+              <div className="roles">
+                {HIRING.map(({ title, text, photo }) => (
+                  <article className="role reveal" key={title}>
+                    <div className="frame">
+                      <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 100vw, 600px" />
+                    </div>
+                    <div>
+                      <h3>{title}</h3>
+                      {text.map((line) => (
+                        <p key={line}>{line}</p>
+                      ))}
+                      <div className="buttons">
+                        <a className="button" href={TEXT_LINK}>
+                          Text us to apply
+                        </a>
+                        <a className="button outline" href={PHONE_LINK}>
+                          Call {PHONE}
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         <section id="reviews" className="pale">
           <div className="wrap">
