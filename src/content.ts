@@ -29,6 +29,7 @@ export const JOB_TYPES = [
   "Carpentry",
   "Deck or fence",
   "Remodeling",
+  "Siding",
   "Snow removal",
   "Firewood",
   "Something else",
@@ -77,10 +78,68 @@ const PHOTOS = {
     src: "/photos/deck.jpg",
     alt: "A finished brown deck with white posts and black railings along the back of a house",
   },
+  fence: { src: "/photos/fence.jpg", alt: "A new chain link fence running along a back yard, with a shovel beside it" },
+  garageBefore: {
+    src: "/photos/garage-before.jpg",
+    alt: "A garage with faded, peeling orange siding and a ladder against it",
+  },
+  garageAfter: { src: "/photos/garage-after.jpg", alt: "The same garage with new white siding and trim" },
+  garageSide: { src: "/photos/garage-side.jpg", alt: "The back corner of the garage covered in new white siding" },
+  fasciaBefore: {
+    src: "/photos/fascia-before.jpg",
+    alt: "A rotted, broken board at the corner of the garage roof above a brown downspout",
+  },
+  fasciaAfter: {
+    src: "/photos/fascia-after.jpg",
+    alt: "A garage roof corner with new white fascia, soffit and siding",
+  },
+  doorBefore: { src: "/photos/door-before.jpg", alt: "Low branches and brush hanging across the front door of a house" },
+  doorAfter: { src: "/photos/door-after.jpg", alt: "The same house with the branches gone and the front door in clear view" },
+  brickPatioPour: {
+    src: "/photos/brick-patio-pour.jpg",
+    alt: "Fresh concrete for a patio behind a brick house, with the wooden forms still on",
+  },
+  brickPatio: { src: "/photos/brick-patio.jpg", alt: "The finished concrete patio behind the brick house" },
   firewood: { src: "/photos/firewood.jpg", alt: "Long rows of split and stacked firewood beside evergreen trees" },
 } satisfies Record<string, Photo>;
 
-type BeforeAfter = { title: string; text: string; before: Photo; after: Photo };
+type BeforeAfter = {
+  title: string;
+  text: string;
+  before: Photo;
+  /** Used instead of "Before" when the first photo was taken partway through. */
+  beforeLabel?: string;
+  after: Photo;
+};
+
+const GARAGE_JOB: BeforeAfter = {
+  title: "From peeling paint to new siding",
+  text: "New siding, soffit and fascia on a tired garage.",
+  before: PHOTOS.garageBefore,
+  after: PHOTOS.garageAfter,
+};
+
+const FASCIA_JOB: BeforeAfter = {
+  title: "Rotted boards replaced",
+  text: "The same garage, up at the roof edge.",
+  before: PHOTOS.fasciaBefore,
+  after: PHOTOS.fasciaAfter,
+};
+
+const DOOR_JOB: BeforeAfter = {
+  title: "A front door you can see again",
+  text: "Branches had grown across the door, so we cut them back.",
+  before: PHOTOS.doorBefore,
+  after: PHOTOS.doorAfter,
+};
+
+const BRICK_PATIO_JOB: BeforeAfter = {
+  title: "A new patio behind a brick house",
+  text: "From the fresh pour to the finished patio.",
+  before: PHOTOS.brickPatioPour,
+  beforeLabel: "During",
+  after: PHOTOS.brickPatio,
+};
 
 const CULVERT_JOB: BeforeAfter = {
   title: "From bare pipe to finished culvert",
@@ -96,7 +155,7 @@ const LAWN_JOB: BeforeAfter = {
   after: PHOTOS.newLawn,
 };
 
-export const BEFORE_AFTER_JOBS = [LAWN_JOB, CULVERT_JOB];
+export const BEFORE_AFTER_JOBS = [GARAGE_JOB, DOOR_JOB, LAWN_JOB, CULVERT_JOB];
 
 type Service = {
   title: string;
@@ -104,6 +163,8 @@ type Service = {
   text: string;
   /** Shown when the card is opened. */
   details: string[];
+  /** The photo on the card. Without one the card is plain green. */
+  card?: Photo;
   jobs?: BeforeAfter[];
   photos: Photo[];
 };
@@ -116,6 +177,8 @@ export const SERVICES: Service[] = [
       "We take down whole trees, trim the ones you want to keep, and take care of the stumps.",
       "For the tall ones we bring in a lift, so the crew can work right at the top of the tree.",
     ],
+    card: PHOTOS.oak,
+    jobs: [DOOR_JOB],
     photos: [PHOTOS.oak, PHOTOS.treetop, PHOTOS.lift, PHOTOS.stump],
   },
   {
@@ -125,6 +188,8 @@ export const SERVICES: Service[] = [
       "We pour driveways and patios, plain or stamped to look like stone.",
       "If the ground needs holding back first, we build the retaining wall and put in the drainage too.",
     ],
+    card: PHOTOS.patio,
+    jobs: [BRICK_PATIO_JOB],
     photos: [PHOTOS.patio, PHOTOS.wallPatio, PHOTOS.wallBuild],
   },
   {
@@ -134,6 +199,7 @@ export const SERVICES: Service[] = [
       "This is where All In One started. We mow, clean up in spring and fall, plant beds, put in new lawns, fix drainage and clean stone.",
       "We also run a BB 302 bark blower, a machine that blows mulch into place, even up very steep hills.",
     ],
+    card: PHOTOS.rockBed,
     jobs: [CULVERT_JOB, LAWN_JOB],
     photos: [PHOTOS.stones, PHOTOS.steps],
   },
@@ -144,7 +210,19 @@ export const SERVICES: Service[] = [
       "We do full kitchen remodels, ceilings, additions and other work inside the house.",
       "Tell us what you want changed, and we will come and look at it with you.",
     ],
+    card: PHOTOS.kitchen,
     photos: [PHOTOS.kitchen],
+  },
+  {
+    title: "Siding, soffit and fascia",
+    text: "New siding, and new boards along the roof edge where the old ones have rotted.",
+    details: [
+      "We take off the old siding and put up new.",
+      "Soffit and fascia are the boards along the edge of your roof. If they are peeling or rotted, we replace them too.",
+    ],
+    card: PHOTOS.garageAfter,
+    jobs: [GARAGE_JOB, FASCIA_JOB],
+    photos: [PHOTOS.garageSide],
   },
   {
     title: "Decks, fences and carpentry",
@@ -153,7 +231,8 @@ export const SERVICES: Service[] = [
       "We build new decks, railings, stairs and fences.",
       "If yours is still solid but looks worn, ask us about refinishing it.",
     ],
-    photos: [PHOTOS.deck],
+    card: PHOTOS.deck,
+    photos: [PHOTOS.deck, PHOTOS.fence],
   },
   {
     title: "Snow removal",
@@ -168,6 +247,7 @@ export const SERVICES: Service[] = [
     title: "Firewood",
     text: "Split firewood for sale. Call or text us to ask about it.",
     details: ["We sell split firewood. Call or text us to ask what we have right now."],
+    card: PHOTOS.firewood,
     photos: [PHOTOS.firewood],
   },
 ];

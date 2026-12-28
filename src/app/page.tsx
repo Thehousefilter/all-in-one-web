@@ -99,13 +99,11 @@ export default function Home() {
           <div className="wrap">
             <h2>What we do</h2>
             <div className="services">
-              {SERVICES.map(({ title, text, details, jobs = [], photos }) => {
-                const cardPhoto = jobs[0]?.after ?? photos[0];
-                return (
-                <article className={cardPhoto ? "service reveal" : "service plain reveal"} key={title}>
-                  {cardPhoto && (
+              {SERVICES.map(({ title, text, details, card, jobs = [], photos }) => (
+                <article className={card ? "service reveal" : "service plain reveal"} key={title}>
+                  {card && (
                     <div className="frame">
-                      <Image src={cardPhoto.src} alt={cardPhoto.alt} fill sizes="(max-width: 700px) 100vw, 400px" />
+                      <Image src={card.src} alt={card.alt} fill sizes="(max-width: 700px) 100vw, 400px" />
                     </div>
                   )}
                   <div className="service-text">
@@ -124,13 +122,13 @@ export default function Home() {
                           Call or text {PHONE}
                         </a>
                       </div>
-                      {jobs.map(({ title: job, before, after }) => (
+                      {jobs.map(({ title: job, before, beforeLabel = "Before", after }) => (
                         <div className="popup-pair" key={job}>
                           {[before, after].map(({ src, alt }, index) => (
                             <figure key={src}>
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img src={src} alt={alt} loading="lazy" />
-                              <figcaption>{index === 0 ? "Before" : "After"}</figcaption>
+                              <figcaption>{index === 0 ? beforeLabel : "After"}</figcaption>
                             </figure>
                           ))}
                         </div>
@@ -146,8 +144,7 @@ export default function Home() {
                     </Popup>
                   </div>
                 </article>
-                );
-              })}
+              ))}
             </div>
           </div>
         </section>
@@ -210,32 +207,34 @@ export default function Home() {
                 </figure>
               ))}
             </div>
-            {BEFORE_AFTER_JOBS.map(({ title, text, before, after }) => (
-              <div className="before-after" key={title}>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-                {[
-                  { photo: before, caption: "Before" },
-                  { photo: after, caption: "After" },
-                ].map(({ photo, caption }) => (
-                  <figure className="labeled reveal" key={caption}>
-                    <div className="frame">
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        style={{ objectPosition: photo.position }}
-                        fill
-                        sizes="(max-width: 900px) 50vw, 382px"
-                      />
-                    </div>
-                    <figcaption>{caption}</figcaption>
-                    <FullSize src={photo.src} alt={photo.alt} title={`${title}: ${caption.toLowerCase()}`} />
-                  </figure>
-                ))}
-              </div>
-            ))}
+            <div className="jobs">
+              {BEFORE_AFTER_JOBS.map(({ title, text, before, beforeLabel = "Before", after }) => (
+                <article className="job reveal" key={title}>
+                  {[
+                    { photo: before, caption: beforeLabel },
+                    { photo: after, caption: "After" },
+                  ].map(({ photo, caption }) => (
+                    <figure className="labeled" key={caption}>
+                      <div className="frame">
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          style={{ objectPosition: photo.position }}
+                          fill
+                          sizes="(max-width: 900px) 50vw, 300px"
+                        />
+                      </div>
+                      <figcaption>{caption}</figcaption>
+                      <FullSize src={photo.src} alt={photo.alt} title={`${title}: ${caption.toLowerCase()}`} />
+                    </figure>
+                  ))}
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
             <div className="videos">
               <div>
                 <h3>Watch the crew work</h3>

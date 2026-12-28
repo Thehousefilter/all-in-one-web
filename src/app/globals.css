@@ -402,6 +402,22 @@ a {
   aspect-ratio: auto;
 }
 
+/* Two services on the last row: the second one fills the rest of it. */
+@media (min-width: 901px) {
+  .service:last-child:nth-child(3n + 2) {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 232px 1fr;
+    align-items: center;
+  }
+
+  .service:last-child:nth-child(3n + 2) .frame {
+    height: 100%;
+    min-height: 200px;
+    aspect-ratio: auto;
+  }
+}
+
 /* Cards and photos that open. The button covers the whole card. */
 .opener {
   padding: 0;
@@ -654,26 +670,29 @@ html:has(dialog[open]) {
   }
 }
 
-.before-after {
+.jobs {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 382px) minmax(0, 382px);
-  align-items: center;
-  gap: 4px;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px 32px;
   margin-top: 64px;
 }
 
-.before-after > div {
+.job {
   display: grid;
-  gap: 14px;
-  padding-right: 32px;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 4px;
 }
 
-.before-after h3 {
-  font-size: clamp(28px, 3vw, 38px);
-}
-
-.before-after .frame {
+.job .frame {
   aspect-ratio: 3 / 4;
+}
+
+.job > div {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 .videos p {
@@ -942,14 +961,8 @@ blockquote footer {
 }
 
 @media (max-width: 900px) {
-  .before-after {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .before-after > div {
-    grid-column: 1 / -1;
-    margin-bottom: 18px;
-    padding: 0;
+  .jobs {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .services {
