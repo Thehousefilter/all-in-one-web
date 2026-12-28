@@ -2,13 +2,13 @@ import Image from "next/image";
 import Popup from "@/components/Popup";
 import QuoteForm from "@/components/QuoteForm";
 import {
+  BEFORE_AFTER_JOBS,
   BIG_JOB_TOWN,
   EMAIL,
   GALLERY,
   GOOGLE_LISTING,
   GOOGLE_RATING,
   GOOGLE_REVIEW_COUNT,
-  GRASS_JOB,
   HISTORY,
   PHONE,
   PHONE_LINK,
@@ -99,11 +99,13 @@ export default function Home() {
           <div className="wrap">
             <h2>What we do</h2>
             <div className="services">
-              {SERVICES.map(({ title, text, details, photos }) => (
-                <article className={photos.length ? "service reveal" : "service plain reveal"} key={title}>
-                  {photos[0] && (
+              {SERVICES.map(({ title, text, details, jobs = [], photos }) => {
+                const cardPhoto = jobs[0]?.after ?? photos[0];
+                return (
+                <article className={cardPhoto ? "service reveal" : "service plain reveal"} key={title}>
+                  {cardPhoto && (
                     <div className="frame">
-                      <Image src={photos[0].src} alt={photos[0].alt} fill sizes="(max-width: 700px) 100vw, 400px" />
+                      <Image src={cardPhoto.src} alt={cardPhoto.alt} fill sizes="(max-width: 700px) 100vw, 400px" />
                     </div>
                   )}
                   <div className="service-text">
@@ -122,6 +124,17 @@ export default function Home() {
                           Call or text {PHONE}
                         </a>
                       </div>
+                      {jobs.map(({ title: job, before, after }) => (
+                        <div className="popup-pair" key={job}>
+                          {[before, after].map(({ src, alt }, index) => (
+                            <figure key={src}>
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={src} alt={alt} loading="lazy" />
+                              <figcaption>{index === 0 ? "Before" : "After"}</figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                      ))}
                       {photos.length > 0 && (
                         <div className="popup-photos">
                           {photos.map(({ src, alt }) => (
@@ -133,7 +146,8 @@ export default function Home() {
                     </Popup>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -196,21 +210,32 @@ export default function Home() {
                 </figure>
               ))}
             </div>
-            <div className="grass-job">
-              <div>
-                <h3>From bare dirt to a full lawn</h3>
-                <p>New grass around a shopping center sign. We take care of business properties too.</p>
+            {BEFORE_AFTER_JOBS.map(({ title, text, before, after }) => (
+              <div className="before-after" key={title}>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+                {[
+                  { photo: before, caption: "Before" },
+                  { photo: after, caption: "After" },
+                ].map(({ photo, caption }) => (
+                  <figure className="labeled reveal" key={caption}>
+                    <div className="frame">
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        style={{ objectPosition: photo.position }}
+                        fill
+                        sizes="(max-width: 900px) 50vw, 382px"
+                      />
+                    </div>
+                    <figcaption>{caption}</figcaption>
+                    <FullSize src={photo.src} alt={photo.alt} title={`${title}: ${caption.toLowerCase()}`} />
+                  </figure>
+                ))}
               </div>
-              {GRASS_JOB.map(({ src, alt, caption }) => (
-                <figure className="labeled reveal" key={src}>
-                  <div className="frame">
-                    <Image src={src} alt={alt} fill sizes="(max-width: 700px) 50vw, 382px" />
-                  </div>
-                  <figcaption>{caption}</figcaption>
-                  <FullSize src={src} alt={alt} title={caption} />
-                </figure>
-              ))}
-            </div>
+            ))}
             <div className="videos">
               <div>
                 <h3>Watch the crew work</h3>

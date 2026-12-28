@@ -497,6 +497,24 @@ html:has(dialog[open]) {
   cursor: pointer;
 }
 
+.popup-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.popup-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.popup-pair figcaption {
+  padding: 6px 0;
+  font-weight: 800;
+}
+
 .popup-photos {
   columns: 2 280px;
   column-gap: 8px;
@@ -636,7 +654,7 @@ html:has(dialog[open]) {
   }
 }
 
-.grass-job {
+.before-after {
   display: grid;
   grid-template-columns: 1fr minmax(0, 382px) minmax(0, 382px);
   align-items: center;
@@ -644,17 +662,17 @@ html:has(dialog[open]) {
   margin-top: 64px;
 }
 
-.grass-job > div {
+.before-after > div {
   display: grid;
   gap: 14px;
   padding-right: 32px;
 }
 
-.grass-job h3 {
+.before-after h3 {
   font-size: clamp(28px, 3vw, 38px);
 }
 
-.grass-job .frame {
+.before-after .frame {
   aspect-ratio: 3 / 4;
 }
 
@@ -924,11 +942,11 @@ blockquote footer {
 }
 
 @media (max-width: 900px) {
-  .grass-job {
+  .before-after {
     grid-template-columns: 1fr 1fr;
   }
 
-  .grass-job > div {
+  .before-after > div {
     grid-column: 1 / -1;
     margin-bottom: 18px;
     padding: 0;

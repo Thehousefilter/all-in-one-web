@@ -55,10 +55,15 @@ const PHOTOS = {
   },
   rockBed: {
     src: "/photos/drain2.jpg",
-    alt: "A small block wall and a bed of round stones beside a driveway",
+    alt: "The same driveway edge after, with the black pipe gone and a block wall and river rock around the culvert",
   },
-  drain: { src: "/photos/drain1.jpg", alt: "A driveway edge dug up around a drain pipe, with marker flags" },
-  newLawn: { src: "/photos/grass-after.jpg", alt: "A shopping center sign surrounded by a full green lawn" },
+  drain: {
+    src: "/photos/drain1.jpg",
+    alt: "A driveway edge before the work, with an open culvert, a loose black pipe and two wooden stakes",
+    position: "50% 88%",
+  },
+  bareDirt: { src: "/photos/grass-before.jpg", alt: "Bare dirt around the base of a shopping center sign" },
+  newLawn: { src: "/photos/grass-after.jpg", alt: "The same sign surrounded by a full green lawn" },
   stones: {
     src: "/photos/stones.jpg",
     alt: "A stone path by a pool, with the left stones dirty and the right stones cleaned",
@@ -75,13 +80,31 @@ const PHOTOS = {
   firewood: { src: "/photos/firewood.jpg", alt: "Long rows of split and stacked firewood beside evergreen trees" },
 } satisfies Record<string, Photo>;
 
+type BeforeAfter = { title: string; text: string; before: Photo; after: Photo };
+
+const CULVERT_JOB: BeforeAfter = {
+  title: "From bare pipe to finished culvert",
+  text: "The black pipe is gone. The culvert now has a block retaining wall and river rock around it.",
+  before: PHOTOS.drain,
+  after: PHOTOS.rockBed,
+};
+
+const LAWN_JOB: BeforeAfter = {
+  title: "From bare dirt to a full lawn",
+  text: "New grass around a shopping center sign. We take care of business properties too.",
+  before: PHOTOS.bareDirt,
+  after: PHOTOS.newLawn,
+};
+
+export const BEFORE_AFTER_JOBS = [LAWN_JOB, CULVERT_JOB];
+
 type Service = {
   title: string;
   /** One line on the card. */
   text: string;
   /** Shown when the card is opened. */
   details: string[];
-  /** The first photo is also the one on the card. */
+  jobs?: BeforeAfter[];
   photos: Photo[];
 };
 
@@ -111,7 +134,8 @@ export const SERVICES: Service[] = [
       "This is where All In One started. We mow, clean up in spring and fall, plant beds, put in new lawns, fix drainage and clean stone.",
       "We also run a BB 302 bark blower, a machine that blows mulch into place, even up very steep hills.",
     ],
-    photos: [PHOTOS.rockBed, PHOTOS.newLawn, PHOTOS.stones, PHOTOS.steps, PHOTOS.drain],
+    jobs: [CULVERT_JOB, LAWN_JOB],
+    photos: [PHOTOS.stones, PHOTOS.steps],
   },
   {
     title: "Home remodeling",
@@ -166,10 +190,9 @@ export const GALLERY: (Photo & { title: string; job: string; size?: "big" })[] =
     job: "Tree service",
   },
   {
-    ...PHOTOS.drain,
-    title: "Driveway drain",
-    job: "Drainage",
-    position: "50% 88%",
+    ...PHOTOS.kitchen,
+    title: "White kitchen, stone-top island",
+    job: "Remodeling",
   },
   {
     ...PHOTOS.steps,
@@ -199,19 +222,6 @@ export const WALL_STEPS: (Photo & { caption: string })[] = [
     src: "/photos/wall2.jpg",
     alt: "The new timber wall in place, with a white drain pipe at its base",
     caption: "Wall up, drain in",
-  },
-];
-
-export const GRASS_JOB: (Photo & { caption: string })[] = [
-  {
-    src: "/photos/grass-before.jpg",
-    alt: "Bare dirt around the base of a shopping center sign",
-    caption: "Before",
-  },
-  {
-    src: "/photos/grass-after.jpg",
-    alt: "The same sign surrounded by a full green lawn",
-    caption: "After",
   },
 ];
 
