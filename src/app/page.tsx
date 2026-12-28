@@ -437,6 +437,7 @@ export default async function Home() {
           <div>
             <a href={PHONE_LINK}>{PHONE}</a>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <FacebookLink />
           </div>
         </div>
       </footer>
