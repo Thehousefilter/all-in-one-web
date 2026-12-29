@@ -14,9 +14,6 @@ export const GOOGLE_LISTING = "https://maps.google.com/?cid=18186691599626099657
 // Keep "from customers": the stars are theirs, not a BBB grade. No link and no logo: the page lists a 2017 start date, and BBB's rules keep the logo for licensed businesses.
 export const BBB_REVIEWS = "5 out of 5 stars from customers on the Better Business Bureau site";
 
-/** Keep this off until the live CRM saves offersConsent. */
-export const SHOW_OFFERS_BOX = process.env.NEXT_PUBLIC_SHOW_OFFERS_BOX === "yes";
-
 /** Each one has its own page: see towns.ts. */
 export const TOWNS = ["Poplar Grove", "Caledonia", "Rockford", "Roscoe", "Belvidere", "Loves Park", "Machesney Park"];
 
