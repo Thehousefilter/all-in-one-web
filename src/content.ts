@@ -11,10 +11,11 @@ export const GOOGLE_REVIEW_COUNT = 47;
 export const GOOGLE_LISTING = "https://maps.google.com/?cid=18186691599626099657";
 
 // From the BBB page on 2026-12-28. It shows no letter grade and no accreditation, so claim neither.
-export const BBB_REVIEWS = {
-  url: "https://www.bbb.org/us/il/poplar-grove/profile/landscape-contractors/all-in-one-0654-90024151/customer-reviews",
-  text: "5 out of 5 stars from 2 customer reviews on the Better Business Bureau site",
-};
+// Keep "from customers": the stars are theirs, not a BBB grade. No link and no logo: the page lists a 2017 start date, and BBB's rules keep the logo for licensed businesses.
+export const BBB_REVIEWS = "5 out of 5 stars from customers on the Better Business Bureau site";
+
+/** Keep this off until the live CRM saves offersConsent. */
+export const SHOW_OFFERS_BOX = process.env.NEXT_PUBLIC_SHOW_OFFERS_BOX === "yes";
 
 /** Each one has its own page: see towns.ts. */
 export const TOWNS = ["Poplar Grove", "Caledonia", "Rockford", "Roscoe", "Belvidere", "Loves Park", "Machesney Park"];
@@ -583,6 +584,11 @@ export const REVIEWS = [
       "Purchased firewood from Frank. The wood that was delivered was perfect! Highly recommend doing business with him! He really stands behind his word.",
     name: "Living Waterz",
   },
+  {
+    job: "Gutters and house washing",
+    quote: "Great service and price to clean gutters and wash house.",
+    name: "Mary H, on the Better Business Bureau site",
+  },
 ];
 
 /** The prices are base prices from Frank, December 2026. Always say that we look at the property first. */
@@ -641,6 +647,18 @@ export const QUESTIONS = [
     answer: "Yes, for homes and businesses. Ask us for a snow contract, best in the fall before the first snow.",
     link: { href: "/snow-contracts", text: "Snow contracts" },
   },
+];
+
+export const SHOW_PHOTOS: Photo[] = [
+  {
+    src: "/photos/home-show.jpg",
+    alt: "The All In One tent at an indoor home show, with a board of job photos in front",
+  },
+  {
+    src: "/photos/home-show-booth.jpg",
+    alt: "Inside the tent, with banners for landscaping, concrete and remodeling and a boxed fire pit to win",
+  },
+  { src: "/photos/home-show-table.jpg", alt: "All In One can coolers and business cards on the table" },
 ];
 
 export const HISTORY = [

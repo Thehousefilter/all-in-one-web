@@ -945,8 +945,18 @@ html:has(dialog[open]) {
   margin-top: 88px;
 }
 
+.show-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
 .home-show .frame {
   aspect-ratio: 4 / 3;
+}
+
+.home-show .frame:first-child {
+  grid-column: 1 / -1;
 }
 
 .home-show p {
